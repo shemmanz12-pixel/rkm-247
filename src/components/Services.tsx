@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Thermometer,
   ClipboardCheck,
+  PoundSterling,
   LucideIcon,
 } from 'lucide-react';
 import { towns } from '../townConfig';
@@ -36,6 +37,25 @@ interface ServiceItem {
   pageLink?: string;
   pageLinkLabel?: string;
 }
+
+// UPDATE THESE 3 STARTING PRICES TO MATCH YOUR EXACT FIXED RATES
+const DRAINAGE_RATES = [
+  {
+    service: 'Standard Drain Unblock',
+    price: 'From £120',
+    detail: 'Blocked toilets, sinks & baths cleared fast.',
+  },
+  {
+    service: 'High-Pressure Water Jetting',
+    price: 'From £160',
+    detail: 'Heavy grease, silt, overflowing manholes & main sewer lines.',
+  },
+  {
+    service: 'HD CCTV Drain Survey',
+    price: 'From £200',
+    detail: 'Full HD camera inspection, video footage & written report.',
+  },
+];
 
 const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => {
   let pathname = '';
@@ -80,7 +100,6 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
 
   const activeSlug = normalizeKey(rawSlug) || 'coalville';
 
-  // Direct key match first, fallback to matching townData.name if a display name was passed
   const townData =
     towns[activeSlug] ||
     Object.values(towns).find((t) => normalizeKey(t.name) === activeSlug) ||
@@ -98,7 +117,6 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
   const TEL_LINK = `tel:${cleanPhone}`;
   const CALENDAR_LINK = 'https://calendar.app.google/pbb7EJraxjMQd1xS9';
 
-  // Detect drainage and heating landing pages automatically (or via optional prop)
   const isDrainagePage = isDrainage ?? lowerPath.includes('drain');
   const isHeatingPage =
     isHeating ??
@@ -227,11 +245,11 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
       title: 'Emergency Drain Unblocking',
       image: '/drain-unblock.webp',
       badgeBg: 'bg-[#A6892C] text-slate-950',
-      desc: `24/7 high-pressure water jetting for overflowing manholes, gullies, and main sewers across ${activeTownName}.`,
+      desc: `24/7 external drain cleaning and high-pressure water jetting for overflowing manholes, gullies, and main sewers across ${activeTownName}.`,
       items: [
         'High-pressure water jetting clearance',
         'Rapid 60–90 minute local dispatch',
-        'Fixed upfront pricing & £0 call-out fee',
+        '28-day guarantee & £0 call-out fee',
       ],
       href: TEL_LINK,
       ctaLabel: `Call ${phone}`,
@@ -246,7 +264,7 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
       items: [
         'Homebuyer & Severn Trent build-over surveys',
         'Pinpoint cracks, collapses & root ingress',
-        'Insurance-ready reports & repair quotes',
+        'Buildings insurance claim reports & quotes',
       ],
       href: TEL_LINK,
       ctaLabel: `Call ${phone}`,
@@ -257,11 +275,11 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
       title: 'No-Dig Drain Relining',
       image: '/drain-lining.webp',
       badgeBg: 'bg-slate-900 text-[#A6892C]',
-      desc: `Structural patch repairs and full-length pipe relining in ${activeTownName} without digging up driveways or gardens.`,
+      desc: `Structural outside drain repairs and full-length pipe relining in ${activeTownName} without digging up driveways or gardens.`,
       items: [
         'CIPP patch & full-length drain lining',
         'Clay & pitch fibre pipe rehabilitation',
-        'Zero excavation disruption to property',
+        'Often covered under buildings insurance',
       ],
       href: TEL_LINK,
       ctaLabel: `Call ${phone}`,
@@ -269,14 +287,14 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
     },
     {
       icon: Scissors,
-      title: 'Root Cutting & Descaling',
+      title: 'Root Cutting & Grease Traps',
       image: '/root-cutting.webp',
       badgeBg: 'bg-[#A6892C] text-slate-950',
-      desc: `Mechanical root cutting and heavy scale removal to restore full flow in older ${activeTownName} clay pipes.`,
+      desc: `Mechanical root cutting, heavy scale removal, and commercial FOG (fats, oils & grease) management across ${activeTownName}.`,
       items: [
         'Rotary mechanical tree root removal',
-        'Heavy limescale, fat & grease descaling',
-        'Follow-up CCTV check to confirm clear flow',
+        'Commercial grease trap & FOG cleaning',
+        '3, 6 & 12-month preventative maintenance',
       ],
       href: TEL_LINK,
       ctaLabel: `Call ${phone}`,
@@ -299,14 +317,14 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
     },
     {
       icon: ShieldCheck,
-      title: 'Rat Flaps & Drain Protection',
+      title: 'Rat Flaps & Anti-Flood Valves',
       image: '/rat-flap.webp',
       badgeBg: 'bg-slate-900 text-[#A6892C]',
-      desc: `CCTV rodent entry investigations and stainless-steel rat blocker installations for properties in ${activeTownName}.`,
+      desc: `CCTV rodent entry investigations, stainless-steel rat blockers, and anti-flood non-return valves for properties in ${activeTownName}.`,
       items: [
         'Locate broken pipes letting rodents in',
         'Stainless-steel non-return rat flaps fitted',
-        'Commercial & letting agent maintenance',
+        'Anti-flood valves to stop sewage backflow',
       ],
       href: CALENDAR_LINK,
       ctaLabel: 'Book Online',
@@ -363,7 +381,7 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
     {
       icon: Thermometer,
       title: 'Radiators & Central Heating',
-      image: '/team-photo.webp', // Swap to '/radiator-install.webp' if uploaded
+      image: '/team-photo.webp',
       badgeBg: 'bg-[#A6892C] text-slate-950',
       desc: `New radiator installations, smart thermostats, and circulation fault repairs for homes in ${activeTownName}.`,
       items: [
@@ -378,7 +396,7 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
     {
       icon: Droplets,
       title: 'Power Flushing & Descaling',
-      image: '/boiler-repair.webp', // Swap to '/power-flush.webp' if uploaded
+      image: '/boiler-repair.webp',
       badgeBg: 'bg-slate-900 text-[#A6892C]',
       desc: `Deep central heating power flushing in ${activeTownName} to clear sludge, restore heat, and protect your boiler.`,
       items: [
@@ -426,7 +444,7 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
     : 'Our Services';
 
   const subtitleText = isDrainagePage
-    ? `Fixed-price drain unblocking, high-pressure jetting, HD CCTV surveys, root cutting, and no-dig drain relining across ${activeTownName} with £0 call-out fee.`
+    ? `Fixed-price outside drain unblocking, high-pressure jetting, HD CCTV surveys, root cutting, and no-dig drain relining across ${activeTownName} with £0 call-out fee.`
     : isHeatingPage
     ? `Gas Safe registered (#987039) boiler installations with finance available, emergency breakdown repairs, annual servicing, and central heating upgrades across ${activeTownName} with £0 call-out fee.`
     : 'Gas Safe registered (#987039) plumbing, heating, and drainage engineers available 24/7 for domestic homes and commercial sites.';
@@ -447,6 +465,54 @@ const Services = ({ currentLocation, isDrainage, isHeating }: ServicesProps) => 
             {subtitleText}
           </p>
         </div>
+
+        {/* TRANSPARENT STARTING RATES STRIP (Drainage Pages Only — Undercuts National Call Centres) */}
+        {isDrainagePage && (
+          <div className="mb-10 bg-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-md border border-slate-800">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800">
+              <div className="flex items-center gap-2">
+                <PoundSterling className="w-5 h-5 text-[#A6892C] shrink-0" />
+                <h3 className="text-sm sm:text-base font-extrabold tracking-tight">
+                  Transparent Drainage Rates in {activeTownName}
+                </h3>
+              </div>
+              <span className="text-[11px] sm:text-xs font-bold text-[#c4a030] uppercase tracking-wider">
+                £0 Call-Out • 28-Day Guarantee • Pay on Completion
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+              {DRAINAGE_RATES.map((rate, idx) => (
+                <div
+                  key={idx}
+                  className="bg-slate-800/70 border border-slate-700/80 rounded-xl p-4 flex flex-col justify-between"
+                >
+                  <div className="flex items-baseline justify-between gap-2 mb-1.5">
+                    <span className="text-xs sm:text-sm font-bold text-white">{rate.service}</span>
+                    <span className="text-base sm:text-lg font-black text-[#c4a030] whitespace-nowrap">
+                      {rate.price}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-300 leading-snug">{rate.detail}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* BUILDINGS INSURANCE & COMMERCIAL MAINTENANCE NOTE */}
+            <div className="mt-4 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-slate-300">
+              <div className="flex items-start sm:items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#A6892C] shrink-0 mt-0.5 sm:mt-0" />
+                <span>
+                  <strong className="text-white">Damaged Drain?</strong> Structural repairs found via CCTV are often covered by{' '}
+                  <strong className="text-white">buildings insurance</strong>—we supply full reports &amp; quotes for your claim.
+                </span>
+              </div>
+              <span className="text-[11px] font-semibold text-[#c4a030] shrink-0">
+                Commercial 3, 6 &amp; 12-Month Plans Available
+              </span>
+            </div>
+          </div>
+        )}
 
         {/* PHOTO CARD GRID (Mobile 1-Col -> Tablet 2-Col -> Desktop 3-Col) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">

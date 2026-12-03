@@ -1,50 +1,65 @@
 const u = "https://share.google/vCD4kQc8elUleD1EE", g = {
   CV13: { lat: 52.6247, lng: -1.4014 },
+  CV10: { lat: 52.536, lng: -1.491 },
+  CV9: { lat: 52.5781, lng: -1.5421 },
   LE67: { lat: 52.7233, lng: -1.3683 },
   LE65: { lat: 52.7471, lng: -1.4721 },
-  LE11: { lat: 52.7721, lng: -1.2062 },
+  LE18: { lat: 52.5815, lng: -1.099 },
   LE12: { lat: 52.7291, lng: -1.1492 },
-  LE6: { lat: 52.658, lng: -1.229 },
-  LE3: { lat: 52.6341, lng: -1.1891 },
+  LE11: { lat: 52.7721, lng: -1.2062 },
+  LE9: { lat: 52.61, lng: -1.28 },
   LE7: { lat: 52.6841, lng: -1.0941 },
+  LE6: { lat: 52.658, lng: -1.229 },
+  LE4: { lat: 52.675, lng: -1.12 },
+  LE3: { lat: 52.6341, lng: -1.1891 },
+  LE2: { lat: 52.598, lng: -1.077 },
+  DE74: { lat: 52.8381, lng: -1.3391 },
+  DE73: { lat: 52.8391, lng: -1.4241 },
+  DE72: { lat: 52.868, lng: -1.368 },
+  DE65: { lat: 52.8421, lng: -1.5512 },
+  DE15: { lat: 52.7911, lng: -1.6021 },
   DE14: { lat: 52.8061, lng: -1.6312 },
   DE13: { lat: 52.8251, lng: -1.6541 },
-  DE15: { lat: 52.7911, lng: -1.6021 },
+  DE12: { lat: 52.7121, lng: -1.5421 },
   DE11: { lat: 52.7731, lng: -1.5591 },
-  DE73: { lat: 52.8391, lng: -1.4241 },
-  DE74: { lat: 52.8381, lng: -1.3391 },
-  B77: { lat: 52.6181, lng: -1.6691 },
+  DE6: { lat: 52.915, lng: -1.635 },
   B79: { lat: 52.6481, lng: -1.6891 },
-  CV9: { lat: 52.5781, lng: -1.5421 },
-  DE12: { lat: 52.7121, lng: -1.5421 }
+  B78: { lat: 52.605, lng: -1.675 },
+  B77: { lat: 52.6181, lng: -1.6691 },
+  B76: { lat: 52.548, lng: -1.735 },
+  B46: { lat: 52.518, lng: -1.675 }
 };
 function y(o) {
   let a = 0;
-  for (let n = 0; n < o.length; n++)
-    a = (a << 5) - a + o.charCodeAt(n), a |= 0;
+  for (let r = 0; r < o.length; r++)
+    a = (a << 5) - a + o.charCodeAt(r), a |= 0;
   return Math.abs(a);
 }
 function e(o) {
-  const a = o.postcodes[0] ? o.postcodes[0].split(" ")[0] : "CV13", n = o.housingTypes ? o.housingTypes[0].toLowerCase() : "mix of residential properties", d = o.commonProblems ? o.commonProblems[0].toLowerCase() : "emergency boiler lockouts and main drain blockages", l = o.heatingTypes ? o.heatingTypes[0].toLowerCase() : "gas combi and unvented heating systems", s = o.soilType ? o.soilType.toLowerCase() : "heavy local clay ground structures", h = o.hubTown || "Market Bosworth", m = g[a] || { lat: 52.6247, lng: -1.4014 }, p = o.metaTitle || `24/7 Emergency Plumber in ${o.name} (${o.postcodes.join(", ")}) | 60-90 Min Arrival`, c = o.metaDescription || `Local 24/7 emergency plumbing & drainage services in ${o.name}. Rapid response for burst pipes, blocked toilets & boiler failures. Call ${o.phone} now.`, i = y(o.name) % 3;
+  const a = o.postcodes[0] ? o.postcodes[0].split(" ")[0] : "LE67", r = o.housingTypes ? o.housingTypes[0].toLowerCase() : "older village cottages and modern family homes", d = o.commonProblems ? o.commonProblems[0].toLowerCase() : "blocked outside drains, overflowing manholes, and boiler breakdowns", h = o.heatingTypes ? o.heatingTypes[0].toLowerCase() : "combi and system boilers", i = o.soilType ? o.soilType.toLowerCase() : "clay soil prone to seasonal movement and tree root ingress", s = o.hubTown || "Coalville", m = g[a] || { lat: 52.7233, lng: -1.3683 }, p = o.metaTitle || `Blocked Drains & Emergency Plumber ${o.name} (${o.postcodes.join(", ")}) | £0 Call-Out`, c = o.metaDescription || `24/7 local drain unblocking, high-pressure jetting & emergency plumbing in ${o.name}. Fixed upfront rates, £0 call-out fee & pay on completion. Call ${o.phone}.`, l = y(o.name) % 3;
   let t = [];
-  i === 0 ? t = [
-    `Our 24/7 emergency response units operate continuously across ${o.name}, specifically equipped to address the structural demands of the local network. With a high density of ${n} situated along ${o.road} and neighboring streets, our engineers frequently resolve acute faults such as ${d}.`,
-    `We maintain rapid dispatch windows throughout the ${o.postcodes[0]} area by stationing mobile engineering teams near ${o.landmark}. Whether handling system pressure drops in ${l} or unblocking subsoil lines affected by ${s}, our teams deliver permanent isolation and repair solutions.`
-  ] : i === 1 ? t = [
-    `When urgent plumbing or drainage failures occur in ${o.name}, local residents benefit from our direct rapid-deployment service. Operating routinely past ${o.landmark}, our vans carry full inventory to resolve ${d} on the first visit across ${o.road} and surrounding developments.`,
-    `Properties within the ${o.postcodes.join("/")} sector feature a diverse operational mix of ${n}. Ground shifts caused by ${s} often compromise underground drainage—our team uses non-destructive high-pressure water jetting and CCTV surveying to restore full flow capacity.`
+  l === 0 ? t = [
+    `Our local engineers cover ${o.name} 24 hours a day, 365 days a year—helping homeowners, landlords, and commercial sites along ${o.road} and surrounding streets with ${d}.`,
+    `With mobile vans operating near ${o.landmark} across ${o.postcodes.join(" and ")}, we carry high-pressure water jetting units, HD CCTV drain cameras, and full plumbing stock to solve the fault on the first visit.`
+  ] : l === 1 ? t = [
+    `When an outside drain overflows or a pipe fails in ${o.name}, you need a genuine local engineer rather than a national call centre. We regularly attend callouts near ${o.landmark} and along ${o.road}, offering fixed upfront quotes and pay-on-completion peace of mind.`,
+    `Properties across ${o.postcodes.join(" and ")} include ${r}, where ${i} can crack older clay pipework. We clear blockages fast with water jetting and confirm the pipe is clear with HD CCTV.`
   ] : t = [
-    `Securing fast emergency plumbing coverage in ${o.name} is essential when facing sudden pipe ruptures or drainage backups. Our G3-certified engineers cover the ${o.postcodes[0]} district around the clock, prioritizing urgent callouts near ${o.landmark} and the broader ${o.road} corridor.`,
-    `Due to local conditions characterized by ${s}, infrastructure in ${o.name} requires precise diagnostic care. From resolving limescale scaling in modern ${l} to clear severe blockage points in ${n}, we guarantee 60-minute emergency arrival times.`
+    `RKM247 provides fast 60–90 minute response across ${o.name} (${o.postcodes[0]}) for blocked drains, external drain cleaning, and urgent plumbing repairs—with zero call-out fees.`,
+    `From clearing stubborn root ingress and grease build-up around ${o.road} to servicing ${h} near ${o.landmark}, our fully insured local engineers get your home or business back to normal without disruption.`
   ];
   const k = [
     {
-      question: `How fast can an emergency plumber arrive in ${o.name}?`,
-      answer: `We maintain active response units near ${o.landmark}, allowing an average arrival time of 60 to 90 minutes for emergency callouts across ${o.name} and the ${o.postcodes.join(", ")} postcode area.`
+      question: `How fast can an engineer arrive in ${o.name}?`,
+      answer: `We have local engineers covering ${o.name} and the ${o.postcodes.join(", ")} area 24/7, with typical arrival times of 60 to 90 minutes for urgent drain unblocking and plumbing emergencies.`
     },
     {
-      question: `Do you provide 24/7 drain jetting and toilet unblocking in ${o.name}?`,
-      answer: "Yes. Our engineers carry high-pressure jetting units and specialized CCTV drain inspection cameras to clear severe main drain blockages, blocked toilets, and root ingress instantly."
+      question: `Do you charge a call-out fee in ${o.name}?`,
+      answer: `No. We charge £0 call-out fees across ${o.name}. You receive a clear, fixed upfront quote before any work begins, and you only pay once the job is complete.`
+    },
+    {
+      question: "Do you carry high-pressure jetting and CCTV cameras on the van?",
+      answer: "Yes. Our drainage vans arrive fully equipped with high-pressure water jetting units, mechanical root cutters, and HD CCTV drain survey cameras to diagnose and clear blockages in one visit."
     }
   ];
   return {
@@ -53,26 +68,26 @@ function e(o) {
     landmark: o.landmark,
     road: o.road,
     postcodes: o.postcodes,
-    description: o.description || `24/7 emergency plumbing, heating, and drainage services across ${o.name} (${o.postcodes.join(", ")}). Rapid 60-90 minute local deployment. £0 Call-Out Fee.`,
+    description: o.description || `24/7 local drain unblocking, CCTV drain surveys, and emergency plumbing across ${o.name} (${o.postcodes.join(", ")}). Fixed upfront rates & £0 call-out fee.`,
     mapSrc: o.mapSrc || u,
-    housingTypes: o.housingTypes || ["Victorian Terraces", "Suburban Semi-Detached Properties", "Modern Housing Developments"],
-    commonProblems: o.commonProblems || ["Hard water limescale scaling", "Boiler baseline pressure loss", "Blocked localized external grid networks"],
-    drainageTypes: o.drainageTypes || ["Vitrified Clay Infrastructure Tracks", "Modern High-Flow PVC Radial Systems"],
-    heatingTypes: o.heatingTypes || ["High-Efficiency Condensing Combi Boilers", "Traditional Flow Unvented Systems"],
-    propertyAgeProfile: o.propertyAgeProfile || "Mixed residential stock spanning historic cores to late-20th-century expansions.",
-    commercialAreas: o.commercialAreas || [`${o.name} High Street Outlets`, "Local Corporate Trade Hubs"],
-    nearbyAreas: o.nearbyAreas || [h, "Surrounding District Commuter Arteries"],
-    nearbyVillages: o.nearbyVillages || ["market-bosworth", "barlestone", "stoke-golding", "twycross"],
-    waterPressureNotes: o.waterPressureNotes || "Maintains high baseline structural parameters across the central sector.",
-    soilType: o.soilType || "Heavy localized clay structures.",
-    floodRisk: o.floodRisk || "Low overall risk profile.",
-    insuranceNotes: o.insuranceNotes || "Trace and access tracking documentation provided seamlessly for policy validation.",
-    typicalCallouts: o.typicalCallouts || ["Emergency fluid isolation", "Main structural drain descaling", "Combi boiler flame diagnostics"],
+    housingTypes: o.housingTypes || ["Period Village Cottages", "Semi-Detached Family Homes", "Modern Residential Estates"],
+    commonProblems: o.commonProblems || ["Blocked outside drains & gullies", "Tree root ingress in clay pipes", "Internal toilet, sink & bath blockages"],
+    drainageTypes: o.drainageTypes || ["Older Clay & Pitch Fibre Drains", "Modern PVC Drainage Systems"],
+    heatingTypes: o.heatingTypes || ["Condensing Combi Boilers", "System & Unvented Heating"],
+    propertyAgeProfile: o.propertyAgeProfile || "Older clay and pitch fibre drains in historic properties, plus modern PVC estates.",
+    commercialAreas: o.commercialAreas || [`${o.name} High Street Businesses`, "Local Pubs, Shops & Commercial Sites"],
+    nearbyAreas: o.nearbyAreas || [s, "Surrounding Local Villages"],
+    nearbyVillages: o.nearbyVillages || ["coalville", "ashby-de-la-zouch", "loughborough", "swadlincote"],
+    waterPressureNotes: o.waterPressureNotes || "Good mains water pressure across most residential streets.",
+    soilType: o.soilType || "Clay soil prone to seasonal ground movement and tree root ingress.",
+    floodRisk: o.floodRisk || "Low general risk; surface water pooling during heavy downpours.",
+    insuranceNotes: o.insuranceNotes || "Full HD CCTV footage and written reports provided for insurance claims.",
+    typicalCallouts: o.typicalCallouts || ["Blocked outside drains & manholes", "High-pressure water jetting", "HD CCTV drain surveys"],
     authorityParagraphs: o.authorityParagraphs || t,
     metaTitle: p,
     metaDescription: c,
     geoCoordinates: o.geoCoordinates || m,
-    hubTown: h,
+    hubTown: s,
     customFAQ: o.customFAQ || k
   };
 }
@@ -300,7 +315,7 @@ const b = {
   woodville: e({ name: "Woodville", phone: "01283 890215", landmark: "Woodville Clock Tower", road: "High Street", postcodes: ["DE11 7"] }),
   worthington: e({ name: "Worthington", phone: "01530 654062", landmark: "The Malt Shovel", road: "Main Street", postcodes: ["LE65 1"] }),
   wymeswold: e({ name: "Wymeswold", phone: "01509 642158", landmark: "The Three Crowns", road: "Far Street", postcodes: ["LE12 6"] })
-}, S = [
+}, E = [
   "/",
   "/about",
   "/services",
@@ -308,11 +323,11 @@ const b = {
   "/faq",
   "/locations"
   // This is the main grid page you were looking at!
-], r = [];
+], n = [];
 Object.keys(b).forEach((o) => {
-  r.push(`/local-plumber/${o}/`), r.push(`/emergency-plumber/${o}/`), r.push(`/heating-engineer/${o}/`), r.push(`/drain-unblocking/${o}/`), r.push(`/leak-detection/${o}/`);
+  n.push(`/local-plumber/${o}/`), n.push(`/emergency-plumber/${o}/`), n.push(`/heating-engineer/${o}/`), n.push(`/drain-unblocking/${o}/`), n.push(`/leak-detection/${o}/`);
 });
-const E = [...S, ...r];
+const S = [...E, ...n];
 export {
-  E as default
+  S as default
 };

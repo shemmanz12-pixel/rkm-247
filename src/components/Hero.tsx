@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async';
-import { Phone, Calendar, Star, CheckCircle2, BadgePercent } from 'lucide-react';
+import { Phone, Calendar, Star, CheckCircle2, BadgePercent, ShieldCheck } from 'lucide-react';
 import { towns } from '../townConfig';
 import { serviceContent } from '../data/serviceData';
 
@@ -50,6 +50,12 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
   const phone = townData.phone || '01530 654 062';
   const cleanPhone = phone.replace(/\s+/g, '');
 
+  const townPostcodes =
+    Array.isArray((townData as any).postcodes) && (townData as any).postcodes.length > 0
+      ? (townData as any).postcodes
+      : ['LE67', 'LE65'];
+  const postcodeLabel = townPostcodes.join(', ');
+
   // Focused, non-diluted service headlines
   const primaryHeading = isDrainage
     ? 'Blocked Drains & Drain Unblocking'
@@ -75,6 +81,8 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
     ? 'Finance Available'
     : isLeak
     ? 'Non-Destructive'
+    : isDrainage
+    ? '£0 Call-Out • 60–90 Min'
     : '60 Min Arrival';
 
   const targetWhatsApp = '447848969229';
@@ -87,7 +95,7 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
 
   // Service-specific descriptions (no cross-service keyword dilution on landing pages)
   const heroDescription = isDrainage
-    ? `24/7 blocked drains, high-pressure water jetting, HD CCTV drain surveys, mechanical root cutting, and no-dig drain relining across ${displayLocation}. Fixed upfront rates & £0 call-out fee.`
+    ? `24/7 external drain unblocking, high-pressure water jetting, HD CCTV drain surveys, root cutting, and no-dig relining across ${displayLocation} (${postcodeLabel}). Fixed upfront rates, £0 call-out fee & pay on completion.`
     : isHeating
     ? `Gas Safe registered (#987039) boiler installations with finance available, emergency boiler breakdown repairs, annual servicing, and central heating upgrades across ${displayLocation}. £0 call-out fee.`
     : isLeak
@@ -98,7 +106,7 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
       `RKM provides domestic plumbing repairs, heating engineering, drain unblocking, and rapid 24/7 emergency response across ${displayLocation} and Leicestershire. £0 call-out fee.`;
 
   const metaDescription = isDrainage
-    ? `24/7 blocked drains & drain unblocking in ${displayLocation}. High-pressure jetting, HD CCTV drain surveys, root cutting & no-dig relining. £0 call-out fee. Call ${phone}.`
+    ? `24/7 blocked drains & external drain unblocking in ${displayLocation} (${postcodeLabel}). High-pressure jetting & HD CCTV surveys. £0 call-out, fixed upfront rates & pay on completion. Call ${phone}.`
     : isHeating
     ? `Gas Safe (#987039) boiler installs, breakdown repairs & central heating servicing in ${displayLocation}. Finance available, fast local response & £0 call-out fee. Call ${phone}.`
     : isLeak
@@ -110,7 +118,7 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
 
   const pageTitle = isLandingPage
     ? isDrainage
-      ? `Blocked Drains & Drain Unblocking ${displayLocation} | Fixed Rates 24/7`
+      ? `Blocked Drains & Drain Unblocking ${displayLocation} | £0 Call-Out 24/7`
       : isHeating
       ? `Boiler Installs & Repairs ${displayLocation} | Gas Safe | RKM`
       : isLeak
@@ -152,11 +160,6 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
   })();
 
   const absoluteImageUrl = `https://rkm247.co.uk${heroPhoto}`;
-
-  const townPostcodes =
-    Array.isArray((townData as any).postcodes) && (townData as any).postcodes.length > 0
-      ? (townData as any).postcodes
-      : ['LE67', 'LE65'];
 
   const areaServedList = [
     { '@type': 'City', name: displayLocation },
@@ -236,9 +239,13 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
         '@type': 'Service',
         '@id': `${schemaUrl}#service`,
         name: `${primaryHeading} in ${displayLocation}`,
-        serviceType: isDrainage ? 'Drainage Service' : isHeating ? 'Boiler Installation & Heating Service' : primaryHeading,
+        serviceType: isDrainage
+          ? 'Drain Unblocking & Drainage Service'
+          : isHeating
+          ? 'Boiler Installation & Heating Service'
+          : primaryHeading,
         provider: { '@id': 'https://rkm247.co.uk/#business' },
-        areaServed: { '@type': 'City', name: displayLocation },
+        areaServed: areaServedList,
         description: metaDescription,
       },
       {
@@ -345,18 +352,30 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
               {/* Compact Responsive Trust Strip */}
               <div className="bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-4 shadow-sm mb-4 lg:mb-0">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 items-center divide-y sm:divide-y-0 sm:divide-x divide-slate-100">
-                  {/* Gas Safe */}
-                  <div className="flex items-center gap-2.5 px-1">
-                    <img
-                      src="/gas safe register.webp"
-                      alt="Gas Safe Registered"
-                      className="h-9 sm:h-10 w-auto object-contain shrink-0"
-                    />
-                    <div className="text-left">
-                      <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Gas Safe</p>
-                      <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Reg #987039</p>
+                  {/* Slot 1: Fully Insured on Drainage Pages, Gas Safe on Plumbing/Heating */}
+                  {isDrainage ? (
+                    <div className="flex items-center gap-2.5 px-1">
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-slate-900 flex items-center justify-center text-[#A6892C] shrink-0">
+                        <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.2]" />
+                      </div>
+                      <div className="text-left">
+                        <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">£5M Insured</p>
+                        <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Public Liability</p>
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    <div className="flex items-center gap-2.5 px-1">
+                      <img
+                        src="/gas safe register.webp"
+                        alt="Gas Safe Registered"
+                        className="h-9 sm:h-10 w-auto object-contain shrink-0"
+                      />
+                      <div className="text-left">
+                        <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">Gas Safe</p>
+                        <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Reg #987039</p>
+                      </div>
+                    </div>
+                  )}
 
                   {/* Google Reviews — Interactive Anchor to #reviews */}
                   <a
@@ -413,14 +432,16 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
                     </div>
                   </div>
 
-                  {/* £0 Call Out / Finance */}
+                  {/* £0 Call Out / Pay on Completion (Drainage) or Finance Available (Heating/Plumbing) */}
                   <div className="flex items-center gap-2.5 px-1 pt-2 sm:pt-0">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#A6892C]/10 border border-[#A6892C]/20 flex items-center justify-center text-[#A6892C] shrink-0">
                       <BadgePercent className="w-4 h-4 stroke-[2.2]" />
                     </div>
                     <div className="text-left">
                       <p className="text-xs sm:text-sm font-bold text-slate-900 leading-tight">£0 Call-Out</p>
-                      <p className="text-[10px] sm:text-xs text-slate-500 font-medium">Finance Available</p>
+                      <p className="text-[10px] sm:text-xs text-slate-500 font-medium">
+                        {isDrainage ? 'Pay on Completion' : 'Finance Available'}
+                      </p>
                     </div>
                   </div>
                 </div>

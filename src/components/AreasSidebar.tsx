@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useLocation } from 'react-router-dom';
 import { MapPin, Search, X, ChevronsUpDown } from 'lucide-react';
 
 const AREAS = [
@@ -11,8 +11,10 @@ const AREAS = [
   "Packington", "Peggs Green", "Ravenstone", "Shellbrook", "Sinope", "Smisby",
   "Snibston", "Stanton under Bardon", "Staunton Harold", "Swannington",
   "Thringstone", "Tonge", "Whitwick", "Willesley", "Wilson", "Worthington",
-  // Charnwood Forest / Leicestershire villages (added)
-  "Quorn", "Swithland", "Mountsorrel", "Sileby", "Barrow upon Soar", "Woodhouse Eaves", "Cossington"
+  // Charnwood Forest / Leicestershire villages
+  "Quorn", "Swithland", "Mountsorrel", "Sileby", "Barrow upon Soar", "Woodhouse Eaves", "Cossington", "Rothley",
+  // South Derbyshire
+  "Repton", "Etwall", "Willington", "Burnaston", "Findern", "Swadlincote"
 ];
 
 const defaultService = 'local-plumber';
@@ -22,7 +24,8 @@ function slugify(name: string) {
 }
 
 export default function AreasSidebar() {
-  const { service } = useParams<{ service?: string }>();
+  const { service, serviceSlug } = useParams<{ service?: string; serviceSlug?: string }>();
+  const location = useLocation();
   const initialOpen = typeof window !== 'undefined' && localStorage.getItem('areasSidebarOpen') === '1';
   const [open, setOpen] = useState<boolean>(!!initialOpen);
   const [query, setQuery] = useState('');
@@ -31,7 +34,14 @@ export default function AreasSidebar() {
     try { localStorage.setItem('areasSidebarOpen', open ? '1' : '0'); } catch (e) {}
   }, [open]);
 
-  const serviceId = service || defaultService;
+  // Keep users inside the current service silo (e.g. drain-unblocking)
+  const serviceId = useMemo(() => {
+    if (service) return service;
+    if (serviceSlug) return serviceSlug;
+    const firstSegment = location.pathname.toLowerCase().split('/').filter(Boolean)[0];
+    if (firstSegment && firstSegment.includes('drain')) return firstSegment;
+    return defaultService;
+  }, [service, serviceSlug, location.pathname]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -39,7 +49,6 @@ export default function AreasSidebar() {
     return AREAS.filter(a => a.toLowerCase().includes(q));
   }, [query]);
 
-  // height in px when open/closed
   const openHeight = 420;
   const closedHeight = 56;
 
@@ -63,7 +72,7 @@ export default function AreasSidebar() {
             <MapPin className="w-5 h-5 text-[#A6892C]" />
             <div>
               <div className="text-xs text-gray-500">Areas Covered</div>
-              <div className="text-sm font-bold text-slate-900">Local Villages & Towns</div>
+              <div className="text-sm font-bold text-slate-900">Local Villages &amp; Towns</div>
             </div>
           </div>
 
@@ -89,7 +98,7 @@ export default function AreasSidebar() {
               <input
                 value={query}
                 onChange={e => setQuery(e.target.value)}
-                placeholder="Search towns (e.g. Quorn)"
+                placeholder="Search towns (e.g. Repton, Rothley)"
                 className="placeholder-gray-400 text-sm pl-10 pr-3 py-2 w-full border border-gray-100 rounded-md focus:outline-none focus:ring-1 focus:ring-[#A6892C]"
               />
             </label>
@@ -100,9 +109,9 @@ export default function AreasSidebar() {
               {filtered.map((area) => {
                 const slug = slugify(area);
                 return (
-                  <li key={area} className="">
+                  <li key={area}>
                     <Link
-                      to={`/${serviceId}/${slug}`}
+                      to={`/${serviceId}/${slug}/`}
                       className="flex items-center justify-between gap-3 px-3 py-2 rounded-md hover:bg-slate-50 transition-colors border border-transparent"
                     >
                       <div className="text-sm font-medium text-slate-800">{area}</div>
@@ -114,14 +123,13 @@ export default function AreasSidebar() {
             </ul>
 
             <div className="mt-4 text-center">
-              <Link to={`/locations`} className="text-xs text-[#A6892C] font-semibold">See full coverage page</Link>
+              <Link to="/locations/" className="text-xs text-[#A6892C] font-semibold">See full coverage page</Link>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* Collapsed floating hint when closed - shows a small pill */}
+      {/* Collapsed floating hint when closed */}
       {!open && (
         <div className="mt-2 text-right">
           <button onClick={() => setOpen(true)} className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-white border border-gray-100 shadow-sm">

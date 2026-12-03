@@ -10,6 +10,8 @@ import {
   ArrowRight,
   Phone,
   Wrench,
+  Banknote,
+  Building2,
 } from 'lucide-react';
 
 import Header from '../components/Header';
@@ -101,7 +103,8 @@ const ServicePage = () => {
       .join(' ');
   const landmark = town.landmark || 'the local area';
   const road = town.road || 'main access routes';
-  const postcodes = town.postcodes?.length ? town.postcodes.join(', ') : 'LE65, LE67';
+  const postcodesList = town.postcodes?.length ? town.postcodes : ['LE65', 'LE67'];
+  const postcodes = postcodesList.join(', ');
 
   const isDrainagePage = DRAINAGE_SERVICE_KEYS.has(cleanServiceKey);
   const isHeatingPage = HEATING_SERVICE_KEYS.has(cleanServiceKey);
@@ -118,14 +121,14 @@ const ServicePage = () => {
     : isLeakPage
     ? `Leak Detection ${townName} | Trace & Access Experts | RKM`
     : isDrainagePage
-    ? `Blocked Drains & Drain Unblocking ${townName} | Fixed Rates 24/7`
+    ? `Blocked Drains & Drain Unblocking ${townName} | £0 Call-Out 24/7`
     : isHeatingPage
     ? `Heating Engineer ${townName} | Boiler Repairs & Installs | RKM`
     : `Local Plumber in ${townName} | 24/7 Emergency Repairs | RKM`;
 
   // --- SEO FIX 2: CTR-FOCUSED META DESCRIPTIONS ---
   const metaDesc = isDrainagePage
-    ? `24/7 blocked drains & drain unblocking in ${townName} (${postcodes}). High-pressure jetting, HD CCTV drain surveys, root cutting & no-dig relining. £0 call-out fee. Call ${rawPhone}.`
+    ? `24/7 blocked drains & external drain unblocking in ${townName} (${postcodes}). High-pressure jetting, HD CCTV surveys & no-dig relining. £0 call-out, fixed upfront rates & pay on completion. Call ${rawPhone}.`
     : town.description ||
       (isEmergencyPage
         ? `Need an emergency plumber in ${townName}? 24/7 fast response in 60 mins across ${postcodes}. Burst pipes, leaks & urgent repairs. No call out fee. Call ${rawPhone}.`
@@ -136,7 +139,7 @@ const ServicePage = () => {
         : `Trusted local plumbers in ${townName} covering ${postcodes} near ${landmark}. 24/7 emergency response, leak fixes & heating. No call out fee. Call ${rawPhone}.`);
 
   const introLead = isDrainagePage
-    ? `24/7 blocked drains, high-pressure water jetting, HD CCTV drain surveys, mechanical root cutting, no-dig drain relining, and internal blockage clearance across ${townName} and ${postcodes}.`
+    ? `24/7 blocked drains, external drain cleaning, high-pressure water jetting, HD CCTV drain surveys, mechanical root cutting, and no-dig drain relining across ${townName} and ${postcodes}.`
     : isHeatingPage
     ? `Professional ${service.title.toLowerCase()} in ${townName} for central heating faults, radiator problems, no heating, low pressure and hot water issues across ${postcodes}.`
     : isEmergencyPage
@@ -148,9 +151,9 @@ const ServicePage = () => {
   const bodyParagraphs = useMemo(() => {
     if (isDrainagePage) {
       return [
-        `We provide specialist drain unblocking and drainage repairs in ${townName}, helping homeowners, landlords and commercial sites with blocked outdoor drains, overflowing manholes, internal toilet and sink blockages, and recurring drainage faults.`,
+        `We provide specialist external drain unblocking and outside drain repairs in ${townName}, helping homeowners, landlords and commercial premises 365 days a year with blocked outdoor drains, overflowing manholes, internal toilet and sink blockages, and recurring drainage faults.`,
         `Beyond emergency high-pressure water jetting, our engineers carry HD CCTV drain survey cameras, mechanical root cutting heads, and no-dig drain relining equipment. We regularly resolve tree root intrusion, cracked clay and pitch fibre pipes, and rodent entry points near ${landmark}, across ${road}, and throughout ${postcodes}.`,
-        `Whether you need urgent 60–90 minute drain clearance, a homebuyer or Severn Trent build-over CCTV survey, or an insurance-ready drain repair quote, we operate across ${townName} with fixed upfront pricing and £0 call-out fees.`,
+        `Whether you need urgent 60–90 minute drain clearance, a homebuyer or Severn Trent build-over CCTV survey, or an insurance-ready drain repair quote, we operate across ${townName} with fixed upfront pricing, £0 call-out fees, and pay-on-completion peace of mind.`,
       ];
     }
 
@@ -207,7 +210,7 @@ const ServicePage = () => {
       .slice(0, 6)
       .map(([slug, t]) => ({
         slug,
-        name: `Local Plumber ${t.name}`,
+        name: t.name,
         url: `/${cleanServiceKey}/${slug}/`,
       }));
   }, [town.name, town.postcodes, cleanServiceKey]);
@@ -217,12 +220,12 @@ const ServicePage = () => {
     const firstPostcode = town.postcodes?.[0] || 'LE67';
     const areaCode = firstPostcode.substring(0, 2);
 
-    let hubName = ' Leicestershire';
+    let hubName = 'Leicestershire';
     if (areaCode === 'DE') hubName = 'South Derbyshire';
     if (areaCode === 'B7' || areaCode === 'CV') hubName = 'Tamworth & Warwickshire';
     if (firstPostcode.startsWith('LE11') || firstPostcode.startsWith('LE12')) hubName = 'Loughborough District';
 
-    const hubSlug = hubName.toLowerCase().replace(/\s+/g, '-').replace('&', 'and');
+    const hubSlug = hubName.trim().toLowerCase().replace(/\s+/g, '-').replace('&', 'and');
 
     if (isDrainagePage) links.push({ name: `Drain Unblocking ${hubName}`, url: `/drain-unblocking/${hubSlug}/` });
     if (isHeatingPage) links.push({ name: `Central Heating Repairs ${hubName}`, url: `/central-heating-repairs/${hubSlug}/` });
@@ -236,6 +239,10 @@ const ServicePage = () => {
     ? `+44${town.phone.replace(/^0/, '').replace(/\s+/g, '')}`
     : '+441530654062';
 
+  const ogImage = isDrainagePage
+    ? 'https://rkm247.co.uk/camera-survey.webp'
+    : 'https://rkm247.co.uk/team-photo.webp';
+
   const schemaData = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -245,9 +252,22 @@ const ServicePage = () => {
         name: 'RKM Plumbing Heating & Drainage Services',
         url: 'https://rkm247.co.uk/',
         logo: 'https://rkm247.co.uk/logo-square.webp',
-        image: 'https://rkm247.co.uk/team-photo.webp',
+        image: ogImage,
         telephone: schemaPhone,
         priceRange: '££',
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '00:00',
+          closes: '23:59',
+        },
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: '5.0',
+          reviewCount: '48',
+          bestRating: '5',
+          worstRating: '1',
+        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Hodgetts Street',
@@ -256,7 +276,10 @@ const ServicePage = () => {
           postalCode: 'LE67 2JH',
           addressCountry: 'GB',
         },
-        areaServed: [{ '@type': 'Place', name: townName }],
+        areaServed: [
+          { '@type': 'Place', name: townName },
+          ...postcodesList.map((pc) => ({ '@type': 'PostalCode', name: pc })),
+        ],
         sameAs: [
           'https://share.google/3XtXaKCXHVDlgzSLh',
           'https://www.yell.com/biz/rkm-plumbing-and-heating-services-ltd-coalville-100007379/',
@@ -271,16 +294,16 @@ const ServicePage = () => {
         name: isDrainagePage
           ? `Blocked Drains & Drain Unblocking in ${townName}`
           : `${service.title} in ${townName}`,
-        serviceType: isDrainagePage ? 'Drainage Service' : service.title,
+        serviceType: isDrainagePage ? 'Drain Unblocking & Drainage Service' : service.title,
         url: canonicalUrl,
         description: metaDesc,
         provider: {
           '@id': 'https://rkm247.co.uk/#business',
         },
-        areaServed: {
-          '@type': 'Place',
-          name: townName,
-        },
+        areaServed: [
+          { '@type': 'Place', name: townName },
+          ...postcodesList.map((pc) => ({ '@type': 'PostalCode', name: pc })),
+        ],
         ...(isDrainagePage && {
           hasOfferCatalog: {
             '@type': 'OfferCatalog',
@@ -404,7 +427,7 @@ const ServicePage = () => {
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={metaDesc} />
         <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:image" content="https://rkm247.co.uk/team-photo.webp" />
+        <meta property="og:image" content={ogImage} />
 
         <script type="application/ld+json">{JSON.stringify(schemaData)}</script>
       </Helmet>
@@ -429,11 +452,20 @@ const ServicePage = () => {
               <div className="flex items-center gap-2">
                 <Shield className="w-4 h-4 text-[#A6892C]" /> Same Day Service
               </div>
+              {isDrainagePage && (
+                <div className="flex items-center gap-2">
+                  <Banknote className="w-4 h-4 text-[#A6892C]" /> Pay on Completion
+                </div>
+              )}
             </div>
           </section>
 
           <div className="-mx-4 sm:mx-0">
-            <Services currentLocation={cleanTownKey} isDrainage={isDrainagePage} />
+            <Services
+              currentLocation={cleanTownKey}
+              isDrainage={isDrainagePage}
+              isHeating={isHeatingPage}
+            />
           </div>
         </section>
 
@@ -470,6 +502,64 @@ const ServicePage = () => {
                 ))}
               </div>
             </div>
+
+            {/* ADDED: 3-STEP DRAIN CLEARANCE & COMMERCIAL GUARANTEE STRIP (Drainage Only) */}
+            {isDrainagePage && (
+              <div className="bg-white border border-slate-200/90 rounded-3xl p-6 sm:p-8 shadow-sm mb-10">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                  <div>
+                    <span className="text-xs font-black uppercase tracking-wider text-[#A6892C]">
+                      Fast, Transparent Process
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
+                      Solve Your Blocked Drain in <span className="text-[#A6892C]">3 Simple Steps</span>
+                    </h2>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full w-fit">
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span>Domestic &amp; Commercial Sites</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="bg-[#FAF8F5] rounded-2xl p-5 border border-slate-200/80">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-[#A6892C] font-black text-sm mb-3">
+                      1
+                    </span>
+                    <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1">
+                      Call for a Free Quote
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Speak directly to our local team for {townName}—£0 call-out fee and no obligation.
+                    </p>
+                  </div>
+
+                  <div className="bg-[#FAF8F5] rounded-2xl p-5 border border-slate-200/80">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-[#A6892C] font-black text-sm mb-3">
+                      2
+                    </span>
+                    <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1">
+                      60–90 Min Local Dispatch
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Fully equipped van arrives with high-pressure water jetting &amp; HD CCTV cameras.
+                    </p>
+                  </div>
+
+                  <div className="bg-[#FAF8F5] rounded-2xl p-5 border border-slate-200/80">
+                    <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-slate-900 text-[#A6892C] font-black text-sm mb-3">
+                      3
+                    </span>
+                    <h3 className="font-extrabold text-slate-900 text-sm sm:text-base mb-1">
+                      Cleared &amp; Pay on Completion
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      We flush, test flow, leave the area clean, and you only pay once you are happy.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* COMMON PROBLEMS GRID */}
             {commonProblemsList.length > 0 && (
@@ -822,7 +912,7 @@ const ServicePage = () => {
                           className="group flex items-center justify-between rounded-2xl bg-[#FAF8F5] border border-slate-200/90 hover:border-[#A6892C] px-5 py-3.5 text-sm font-bold text-slate-800 hover:text-[#A6892C] transition-all"
                         >
                           <span>
-                            {service.title} {link.name}
+                            {service.title} in {link.name}
                           </span>
                           <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#A6892C] group-hover:translate-x-1 transition-all shrink-0" />
                         </Link>

@@ -14,6 +14,11 @@ import {
   Scissors,
   Search,
   Clock,
+  Banknote,
+  FileText,
+  Building2,
+  ArrowRight,
+  PoundSterling,
 } from 'lucide-react';
 import { towns, TownData } from '../townConfig';
 import Slideshow from './slideshow';
@@ -25,15 +30,6 @@ const DEFAULT_GUARANTEES = [
   'Full Plumbing Repairs & Sanitary Installs',
   'Gas Safe Registered Business (Reg #987039)',
   'Transparent Pricing with Zero Hidden Callout Fees',
-];
-
-const DRAINAGE_GUARANTEES = [
-  '24/7 Rapid Emergency Drain Clearance (60–90 Minutes)',
-  'High-Pressure Water Jetting & Internal Blockages',
-  'HD CCTV Drain Surveys (Homebuyer, Insurance & Build-Over)',
-  'Mechanical Root Cutting & Heavy Scale Descaling',
-  'No-Dig Drain Relining & Stainless-Steel Rat Flaps',
-  'Fixed Upfront Pricing with £0 Call-Out Fees',
 ];
 
 const HEATING_GUARANTEES = [
@@ -264,7 +260,7 @@ const About = ({ townSlug: propTownSlug, serviceSlug: propServiceSlug }: AboutPr
     }
   }
 
-  // 5. SERVICE-SPECIFIC BADGES & GUARANTEES
+  // 5. SERVICE-SPECIFIC BADGES, TRUST GRID & GUARANTEES
   const quickBadges = isDrainage
     ? [
         { icon: Droplets, label: 'High-Pressure Jetting' },
@@ -300,9 +296,40 @@ const About = ({ townSlug: propTownSlug, serviceSlug: propServiceSlug }: AboutPr
         { icon: ShieldCheck, label: 'Full Plumbing Installs' },
       ];
 
-  const activeGuarantees = isDrainage
-    ? DRAINAGE_GUARANTEES
-    : isHeating
+  const drainageTrustGrid = [
+    {
+      icon: Clock,
+      title: 'Fast Local Response',
+      desc: `Drain cleaning engineers serving ${displayLocation} in 60–90 mins.`,
+    },
+    {
+      icon: PoundSterling,
+      title: '£0 Call-Out Charge',
+      desc: 'Fair, fixed upfront rates with zero hidden extras.',
+    },
+    {
+      icon: Banknote,
+      title: 'Pay On Completion',
+      desc: 'You only pay once the blockage is cleared and flowing.',
+    },
+    {
+      icon: FileText,
+      title: 'Free Upfront Quotes',
+      desc: 'No-obligation pricing—we only proceed when you are happy.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Vetted & Fully Insured',
+      desc: '5.0-star rated local specialists equipped for every job.',
+    },
+    {
+      icon: Building2,
+      title: 'Homes & Commercial',
+      desc: '365 days a year for domestic homes, pubs, shops & landlords.',
+    },
+  ];
+
+  const activeGuarantees = isHeating
     ? HEATING_GUARANTEES
     : isEmergency
     ? EMERGENCY_GUARANTEES
@@ -315,38 +342,59 @@ const About = ({ townSlug: propTownSlug, serviceSlug: propServiceSlug }: AboutPr
   return (
     <section id="about" className="py-12 sm:py-16 lg:py-24 bg-gray-50 border-t border-gray-100 overflow-hidden">
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="grid lg:grid-cols-2 gap-8 lg:gap-20 items-start">
-          {/* PHOTO SLIDESHOW: Always on top for mobile */}
-          <div className="order-1 relative lg:pt-8">
-            <Slideshow
-              images={images}
-              displayService={headingServiceLabel}
-              displayLocation={displayLocation}
-            />
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          {/* PHOTO SLIDESHOW */}
+          <div className="order-1 relative lg:pt-6">
+            <div className="relative">
+              <Slideshow
+                images={images}
+                displayService={headingServiceLabel}
+                displayLocation={displayLocation}
+              />
+            </div>
 
             {/* Decorative Offset Border */}
-            <div className="absolute inset-0 border-2 border-[#A6892C] rounded-[2rem] -z-10 translate-x-4 translate-y-4 lg:mt-8 hidden lg:block transition-transform duration-500"></div>
+            <div className="absolute inset-0 border-2 border-[#A6892C] rounded-[2rem] -z-10 translate-x-4 translate-y-4 lg:mt-6 hidden lg:block transition-transform duration-500"></div>
+
+            {/* CORE SERVICES QUICK BADGES */}
+            <div className="grid grid-cols-2 gap-2.5 mt-6">
+              {quickBadges.map((badge, idx) => {
+                const BadgeIcon = badge.icon;
+                return (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2.5 bg-white p-3 rounded-xl border border-slate-200 shadow-sm hover:border-[#A6892C]/60 transition-colors"
+                  >
+                    <div className="w-8 h-8 rounded-lg bg-[#A6892C]/10 flex items-center justify-center shrink-0">
+                      <BadgeIcon className="w-4 h-4 text-[#A6892C]" />
+                    </div>
+                    <span className="text-xs font-bold text-slate-800 leading-snug">{badge.label}</span>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           {/* TEXT CONTENT */}
           <div className="order-2">
-            <h2 className="text-xs sm:text-sm font-black text-[#A6892C] uppercase tracking-[0.2em] mb-2">
+            <div className="inline-flex items-center gap-2 bg-[#A6892C]/10 text-[#8a701e] px-3 py-1 rounded-full text-xs font-black uppercase tracking-[0.15em] mb-3">
               {isDrainage
-                ? 'About RKM Drainage Services'
-                : 'About RKM Plumbing Heating & Drainage Services'}
-            </h2>
+                ? `Local ${displayLocation} Drainage Specialists`
+                : 'About RKM Plumbing Heating & Drainage'}
+            </div>
 
-            <h3 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-4 sm:mb-6 tracking-tight">
-              Trusted {headingServiceLabel} Experts <br />
-              <span className="text-[#A6892C] text-2xl sm:text-3xl md:text-4xl">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 leading-[1.1] mb-5 tracking-tight">
+              Trusted {headingServiceLabel} Experts{' '}
+              <span className="text-[#A6892C] block mt-1 text-2xl sm:text-3xl md:text-4xl">
                 in {displayLocation}
               </span>
-            </h3>
+            </h2>
 
             {/* SEO PARAGRAPH 1: Service-Specific Authority */}
             {isDrainage ? (
               <p className="text-base sm:text-lg text-gray-600 mb-4 leading-relaxed font-medium">
-                RKM Drainage Services is the trusted local choice for 24/7 <strong>blocked drains, high-pressure water jetting, and structural drain repairs</strong> in <strong>{displayLocation}</strong>. From overflowing outdoor manholes and stubborn <strong>internal toilet or sink blockages</strong> to <strong>HD CCTV drain surveys, mechanical root cutting, and no-dig drain relining</strong>, our local engineers carry full specialist equipment on board.
+                Need a fast, reliable <strong>external drain unblocker</strong> or{' '}
+                <strong>outside drain repair</strong> in <strong>{displayLocation}</strong>? RKM Drainage Services operates 24/7, 365 days a year—clearing overflowing manholes, blocked gullies, and stubborn internal toilet or sink blockages with high-pressure water jetting, HD CCTV drain surveys, and no-dig relining.
               </p>
             ) : isHeating ? (
               <p className="text-base sm:text-lg text-gray-600 mb-4 leading-relaxed font-medium">
@@ -374,40 +422,56 @@ const About = ({ townSlug: propTownSlug, serviceSlug: propServiceSlug }: AboutPr
               </p>
             )}
 
-            {/* SEO PARAGRAPH 2: Geographic Density & Response */}
+            {/* SEO PARAGRAPH 2: Local Coverage + Commercial Angle */}
             <p className="text-sm sm:text-base text-gray-600 mb-6 leading-relaxed">
-              Whether you require urgent {headingServiceLabel.toLowerCase()} assistance near{' '}
-              <strong>{landmark}</strong>, are situated along <strong>{road}</strong>, or operate anywhere within the{' '}
-              <strong>{postcodes}</strong> postcode districts, our team provides rapid{' '}
-              {isDrainage ? '60–90 minute' : '60-minute'} emergency callouts across{' '}
-              <strong>{displayLocation}</strong> with fixed transparent pricing and £0 call-out fees.
+              {isDrainage ? (
+                <>
+                  Whether you are a homeowner near <strong>{landmark}</strong>, situated along{' '}
+                  <strong>{road}</strong>, or running a commercial premises in <strong>{postcodes}</strong> dealing with bad smells or hazardous overflows, we arrive equipped to solve the issue on the first visit—with <strong>£0 call-out fees</strong> and clear upfront pricing.
+                </>
+              ) : (
+                <>
+                  Whether you require urgent {headingServiceLabel.toLowerCase()} assistance near{' '}
+                  <strong>{landmark}</strong>, are situated along <strong>{road}</strong>, or operate anywhere within the{' '}
+                  <strong>{postcodes}</strong> postcode districts, our team provides rapid 60-minute emergency callouts across{' '}
+                  <strong>{displayLocation}</strong> with fixed transparent pricing and £0 call-out fees.
+                </>
+              )}
             </p>
 
-            {/* CORE SERVICES QUICK BADGES */}
-            <div className="grid grid-cols-2 gap-2.5 mb-6">
-              {quickBadges.map((badge, idx) => {
-                const BadgeIcon = badge.icon;
-                return (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-2 bg-white p-2.5 sm:p-3 rounded-xl border border-slate-200 shadow-sm"
-                  >
-                    <BadgeIcon className="w-4 h-4 sm:w-5 sm:h-5 text-[#A6892C] shrink-0" />
-                    <span className="text-xs font-bold text-slate-800">{badge.label}</span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* BULLET POINTS */}
-            <ul className="space-y-2.5 mb-8">
-              {activeGuarantees.map((item, index) => (
-                <li key={index} className="flex items-start gap-2.5 group cursor-default">
-                  <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#A6892C] shrink-0 mt-0.5" />
-                  <span className="text-slate-800 font-bold text-xs sm:text-sm">{item}</span>
-                </li>
-              ))}
-            </ul>
+            {/* WHY CHOOSE US GRID (Drainage) OR BULLETS (Other Services) */}
+            {isDrainage ? (
+              <div className="grid sm:grid-cols-2 gap-3 mb-8">
+                {drainageTrustGrid.map((item, idx) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <div
+                      key={idx}
+                      className="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-sm flex items-start gap-3 hover:border-[#A6892C]/50 transition-colors"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-slate-900 text-[#A6892C] flex items-center justify-center shrink-0 mt-0.5">
+                        <ItemIcon className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <h3 className="text-xs sm:text-sm font-black text-slate-900 leading-tight mb-0.5">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-gray-600 leading-snug">{item.desc}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <ul className="space-y-2.5 mb-8">
+                {activeGuarantees.map((item, index) => (
+                  <li key={index} className="flex items-start gap-2.5 group cursor-default">
+                    <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-[#A6892C] shrink-0 mt-0.5" />
+                    <span className="text-slate-800 font-bold text-xs sm:text-sm">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
 
             {/* CALL TO ACTION BUTTONS */}
             <div className="flex flex-col sm:flex-row gap-3">
@@ -431,6 +495,38 @@ const About = ({ townSlug: propTownSlug, serviceSlug: propServiceSlug }: AboutPr
             </div>
           </div>
         </div>
+
+        {/* DRAINAGE CROSS-LINK STRIP: Bridges Drainage -> Internal Plumbing & Emergency Repairs */}
+        {isDrainage && (
+          <div className="mt-12 pt-8 border-t border-slate-200/80">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+              <div>
+                <p className="text-xs font-black text-[#A6892C] uppercase tracking-wider mb-1">
+                  More Local Services in {displayLocation}
+                </p>
+                <p className="text-sm text-gray-600 font-medium">
+                  Need help with internal bathroom or kitchen plumbing alongside your drain clearance?
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2.5 shrink-0">
+                <Link
+                  to={`/local-plumber/${currentTownKey}/`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 bg-gray-100 hover:bg-[#A6892C] hover:text-slate-900 px-3.5 py-2 rounded-lg transition-colors"
+                >
+                  <span>Kitchen &amp; Bathroom Plumbing</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+                <Link
+                  to={`/emergency-plumber/${currentTownKey}/`}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 bg-gray-100 hover:bg-[#A6892C] hover:text-slate-900 px-3.5 py-2 rounded-lg transition-colors"
+                >
+                  <span>24/7 Emergency Plumber</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
