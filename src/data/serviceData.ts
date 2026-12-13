@@ -1,33 +1,62 @@
-// This file holds the text for your service pages
-export const serviceContent: Record<string, { title: string; metaTitle: string; heroText: string; description: string }> = {
-  "local-plumber": {
-    title: "Local Plumber",
-    metaTitle: "Local Plumber",
-    heroText: "Your trusted neighborhood plumber for all general repairs and installations.",
-    description: "Looking for a reliable local plumber? We handle all plumbing tasks including leaking taps, toilet repairs, bathroom plumbing, and appliance installations. Professional, tidy, and trusted by the local community."
-  },
-  "emergency-plumber": {
-    title: "Emergency Plumber",
-    metaTitle: "24/7 Emergency Plumber",
-    heroText: "Rapid response for burst pipes, leaks, and plumbing disasters.",
-    description: "Fast, local 24/7 emergency plumbing repairs. We handle burst pipes, leaking tanks, and bathroom disasters at any hour. Reliable service with no call out charge and 60-minute arrival."
+// This file holds the text for your drainage service pages
+export const serviceContent: Record<
+  string,
+  { title: string; metaTitle: string; heroText: string; description: string }
+> = {
+  "blocked-drains": {
+    title: "Blocked Drains & Drain Unblocking",
+    metaTitle: "Blocked Drains & Drain Unblocking 24/7",
+    heroText: "Rapid 24/7 emergency clearance for blocked outside drains, gullies, manholes, and sewer lines.",
+    description:
+      "Got a blocked outside drain or overflowing manhole? No2 Drainage Experts provides 24/7 emergency drain unblocking with high-pressure water jetting, fixed upfront pricing, and £0 call-out fees across Atherstone CV9, Nuneaton CV10, and North Warwickshire."
   },
   "drain-unblocking": {
-    title: "Drain Unblocking",
-    metaTitle: "Expert Drain Unblocking",
-    heroText: "Fast, hygienic drainage clearance and toilet unblocking.",
-    description: "Got a blocked toilet, sink, or main sewer line? Our local drainage engineers carry professional high-pressure jetting equipment and CCTV cameras to clear obstructions instantly. Fixed prices and no call out charge."
+    title: "Emergency Drain Unblocking",
+    metaTitle: "24/7 Emergency Drain Unblocking",
+    heroText: "Fast 60–90 minute local dispatch for urgent domestic and commercial drain blockages.",
+    description:
+      "Need urgent drain unblocking? Our local drainage engineers carry van-mounted high-pressure water jetters and CCTV inspection cameras to clear stubborn blockages on the first visit—with £0 call-out and pay on completion."
   },
-  "heating-engineer": {
-    title: "Heating Engineer",
-    metaTitle: "Emergency Heating Engineer",
-    heroText: "Complete central heating diagnostics, boiler installs, and system maintenance.",
-    description: "Heating system playing up? We specialize in fixing central heating issues and boiler breakdowns. From cold radiators to pump failures, our local engineers diagnose and fix it fast."
+  "internal-blockages": {
+    title: "Internal Blocked Toilets, Sinks & Baths",
+    metaTitle: "Blocked Toilets, Sinks & Internal Drains",
+    heroText: "Clean, hygienic clearance for blocked toilets, kitchen sinks, baths, showers, and soil stacks.",
+    description:
+      "Blocked toilet backing up or kitchen sink refusing to drain? We clear stubborn internal waste pipe and soil stack blockages cleanly and fast across Atherstone CV9 & Nuneaton CV10 with fixed upfront quotes and £0 call-out fees."
   },
-  "leak-detection": {
-    title: "Leak Detection",
-    metaTitle: "Trace & Access Leak Detection",
-    heroText: "Non-invasive leak detection experts finding hidden water leaks fast.",
-    description: "Water leak damaging your property? We specialize in finding and fixing hidden leaks using acoustic sensors and thermal imaging to stop water damage with minimal disruption to your home."
+  "cctv-drain-survey": {
+    title: "HD CCTV Drain Surveys & Reports",
+    metaTitle: "HD CCTV Drain Surveys & Homebuyer Reports",
+    heroText: "High-definition drain camera inspections, video footage, and written structural reports.",
+    description:
+      "Pinpoint hidden pipe cracks, root ingress, or collapsed drains without digging. We provide full HD CCTV drain surveys, pre-purchase homebuyer reports, Severn Trent build-over checks, and insurance claim documentation."
+  },
+  "drain-jetting": {
+    title: "High-Pressure Water Drain Jetting",
+    metaTitle: "High-Pressure Water Drain Jetting",
+    heroText: "Commercial-grade water jetting to scour away grease, silt, scale, and stubborn sewer blockages.",
+    description:
+      "Our van-mounted high-pressure water jetting units blast through heavy fats, oils, grease (FOG), limescale, and silt build-up to restore full bore flow in domestic and commercial drainage runs."
+  },
+  "root-cutting": {
+    title: "Mechanical Drain Root Cutting",
+    metaTitle: "Drain Root Cutting & Descaling",
+    heroText: "Electro-mechanical rotary root removal and heavy scale descaling for clay and pitch fibre pipes.",
+    description:
+      "Tree roots breaking into older clay drain pipes? We use specialist rotary root cutting heads and high-pressure jetting to remove root ingress cleanly, followed by a CCTV camera check to verify the pipe is clear."
+  },
+  "drain-relining": {
+    title: "No-Dig Drain Relining & Patch Repairs",
+    metaTitle: "No-Dig Drain Relining & Patch Lining",
+    heroText: "Permanent structural CIPP patch repairs and full-length drain relining with zero excavation.",
+    description:
+      "Repair cracked, displaced, or root-damaged underground pipes without digging up your driveway, patio, or garden. Our no-dig CIPP patch liners bond permanently inside the existing pipe for a watertight, long-lasting fix."
+  },
+  "drain-repairs": {
+    title: "Structural Drain Repairs & Rat Flaps",
+    metaTitle: "Structural Drain Repairs & Rat Flaps",
+    heroText: "Collapsed pipe replacements, gully repairs, stainless-steel rat flaps, and anti-flood valves.",
+    description:
+      "From repairing collapsed or displaced drain runs to fitting stainless-steel non-return rat flaps and anti-flood valves, our local drainage specialists deliver permanent repairs backed by clear upfront pricing."
   }
 };

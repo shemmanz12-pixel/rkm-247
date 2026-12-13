@@ -19,7 +19,7 @@ function walkDir(dir) {
             // Skip if it's the root folder
             if (townSlug === 'dist' || townSlug === 'build') return;
 
-            // Format Name: ravenstone -> Ravenstone
+            // Format Name: atherstone -> Atherstone
             const townName = townSlug.split('-')
                 .map(w => w.charAt(0).toUpperCase() + w.slice(1))
                 .join(' ');
@@ -30,8 +30,8 @@ function walkDir(dir) {
                 "@graph": [
                     {
                         "@type": "LocalBusiness",
-                        "name": "RKM Plumbing",
-                        "telephone": "01530654062",
+                        "name": "No2 Drainage Experts",
+                        "telephone": "01827 802163",
                         "areaServed": townName
                     },
                     {
@@ -39,13 +39,13 @@ function walkDir(dir) {
                         "mainEntity": [
                             {
                                 "@type": "Question",
-                                "name": "What plumbing issues are common in " + townName + "?",
-                                "acceptedAnswer": { "@type": "Answer", "text": "In " + townName + ", we frequently resolve pipe corrosion and drainage issues in the local area." }
+                                "name": "What drainage issues are common in " + townName + "?",
+                                "acceptedAnswer": { "@type": "Answer", "text": "In " + townName + ", we frequently resolve blocked toilets, external gullies, root ingress, and collapsed pipework using high-pressure water jetting and CCTV drain surveys." }
                             },
                             {
                                 "@type": "Question",
-                                "name": "How fast can you attend in " + townName + "?",
-                                "acceptedAnswer": { "@type": "Answer", "text": "Our engineers are operating across the area, allowing rapid response times throughout " + townName + "." }
+                                "name": "How fast can you attend a blocked drain in " + townName + "?",
+                                "acceptedAnswer": { "@type": "Answer", "text": "Our local drainage engineers operate across Atherstone, CV9, and surrounding areas, allowing rapid 60 to 90 minute response times throughout " + townName + "." }
                             }
                         ]
                     }

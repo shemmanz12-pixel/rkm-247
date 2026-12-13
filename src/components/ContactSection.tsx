@@ -9,11 +9,11 @@ interface ContactSectionProps {
   customImage?: string;
 }
 
-const ContactSection = ({ 
-  customPhone = "01530 654 062", 
+const ContactSection = ({
+  customPhone = '01827 802163',
   townName,
   serviceName,
-  customImage
+  customImage,
 }: ContactSectionProps) => {
   const location = useLocation();
   const params = useParams<{ service?: string; town?: string; slug?: string }>();
@@ -21,59 +21,90 @@ const ContactSection = ({
   // 1. DYNAMIC ROUTE & LOCATION PARSING
   const pathSegments = (location?.pathname || '').split('/').filter(Boolean);
   const detectedService = serviceName || params.service || (pathSegments.length > 1 ? pathSegments[0] : '');
-  const detectedTown = townName || params.town || params.slug || (pathSegments.length > 1 ? pathSegments[pathSegments.length - 1] : '');
+  const detectedTown =
+    townName || params.town || params.slug || (pathSegments.length > 1 ? pathSegments[pathSegments.length - 1] : '');
 
-  const formatName = (slug?: string) => 
-    slug ? slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : '';
+  const formatName = (slug?: string) =>
+    slug
+      ? slug
+          .split('-')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ')
+      : '';
 
-  const activeTown = formatName(detectedTown) || 'Coalville';
+  const activeTown = formatName(detectedTown) || 'Atherstone';
   const serviceKey = (detectedService || '').toLowerCase();
 
-  // 2. DYNAMIC SEO COPY & ASSET CONFIGURATION
+  // 2. DYNAMIC DRAINAGE SEO COPY & ASSET CONFIGURATION
   let seoData = {
-    badge: "Plumbing & Heating Dispatch",
-    title: `Plumbers & Heating Engineers in ${activeTown}`,
-    desc: `Need emergency plumbing, boiler servicing, or drain clearance in ${activeTown}? Our mobile engineers provide rapid 24/7 domestic repairs with zero call-out charges.`,
-    photo: "/kitchen-tap.webp",
-    photoTag: `Domestic Plumbing & Heating Engineers in ${activeTown}`,
-    chips: ["Domestic Plumbing Repairs", "Boiler Servicing & Installs", "Drain Unblocking & Jetting"]
+    badge: '24/7 Drainage Dispatch',
+    title: `Blocked Drain Specialists in ${activeTown}`,
+    desc: `Need emergency drain unblocking, high-pressure water jetting, HD CCTV drain surveys, root cutting, or no-dig relining in ${activeTown}? Local dispatch with £0 call-out fees.`,
+    photo: '/drain-unblock.webp',
+    photoTag: `24/7 Drain Unblocking & High-Pressure Jetting in ${activeTown}`,
+    chips: [
+      'High-Pressure Drain Jetting',
+      'HD CCTV Drain Surveys',
+      'Internal Toilets & Sinks',
+      'Root Cutting & Relining',
+    ],
   };
 
-  if (serviceKey.includes('drain') || serviceKey.includes('cctv') || serviceKey.includes('unblock') || serviceKey.includes('blockage')) {
+  if (serviceKey.includes('cctv')) {
     seoData = {
-      badge: "Emergency Drainage Engineers",
-      title: `Blocked Drain Specialists in ${activeTown}`,
-      desc: `Specialist drain unblocking, high-pressure water jetting, and CCTV drain surveys across ${activeTown} & Leicestershire. Fast clearance for manholes, toilets, and sewer lines.`,
-      photo: "/drain-unblocking.webp",
-      photoTag: `CCTV Drain Surveys & High-Pressure Jetting in ${activeTown}`,
-      chips: ["High-Pressure Drain Jetting", "CCTV Camera Surveys", "Blocked Toilets & Sinks", "Main Sewer Unblocking"]
+      badge: 'HD CCTV Camera Diagnostics',
+      title: `HD CCTV Drain Surveys in ${activeTown}`,
+      desc: `Full high-definition CCTV drain inspections, homebuyer drainage reports, Severn Trent build-over surveys, and insurance fault diagnostics across ${activeTown}.`,
+      photo: '/camera-survey.webp',
+      photoTag: `HD CCTV Drain Survey & Inspection in ${activeTown}`,
+      chips: [
+        'Homebuyer CCTV Reports',
+        'Severn Trent Build-Over',
+        'HD Recorded Footage',
+        'Insurance Claim Surveys',
+      ],
     };
-  } else if (serviceKey.includes('boiler') || serviceKey.includes('heating') || serviceKey.includes('gas')) {
+  } else if (serviceKey.includes('relining') || serviceKey.includes('repair')) {
     seoData = {
-      badge: "Gas Safe Heating Engineers",
-      title: `Boiler Installs & Heating in ${activeTown}`,
-      desc: `Certified heating engineering across ${activeTown}. Rapid boiler breakdown diagnostics, radiator replacements, central heating repairs, and combi boiler installations.`,
-      photo: "/vaillant-boiler.webp",
-      photoTag: `Gas Safe Boiler Installation & Heating Repairs in ${activeTown}`,
-      chips: ["Combi Boiler Repairs", "Radiator Power Flushing", "Thermostat Upgrades", "Annual Boiler Servicing"]
+      badge: 'No-Dig Structural Repairs',
+      title: `No-Dig Drain Relining in ${activeTown}`,
+      desc: `Structural CIPP patch repairs, full-length drain relining, and collapsed pipe repairs across ${activeTown} without excavating driveways or gardens.`,
+      photo: '/drain-lining.webp',
+      photoTag: `No-Dig Drain Relining & Patch Repairs in ${activeTown}`,
+      chips: [
+        'CIPP Patch Relining',
+        'Full-Length Drain Liners',
+        'Clay & Pitch Fibre Pipes',
+        'No Excavation Needed',
+      ],
     };
-  } else if (serviceKey.includes('leak') || serviceKey.includes('detection')) {
+  } else if (serviceKey.includes('root')) {
     seoData = {
-      badge: "Trace & Access Specialists",
-      title: `Water Leak Detection in ${activeTown}`,
-      desc: `Non-invasive water leak detection and urgent pipe repairs throughout ${activeTown}. Fast identification of hidden ceiling, floor, and central heating leaks.`,
-      photo: "/team-photo.webp",
-      photoTag: `Acoustic & Thermal Leak Detection in ${activeTown}`,
-      chips: ["Hidden Pipe Leak Detection", "Thermal Imaging Scans", "Ceiling Leak Repair", "Trace & Access Reports"]
+      badge: 'Mechanical Root & Scale Removal',
+      title: `Drain Root Cutting in ${activeTown}`,
+      desc: `Specialist electro-mechanical tree root cutting, heavy limescale descaling, and commercial grease clearance across ${activeTown} & North Warwickshire.`,
+      photo: '/root-cutting.webp',
+      photoTag: `Mechanical Drain Root Cutting in ${activeTown}`,
+      chips: [
+        'Rotary Root Cutting',
+        'Heavy Scale Descaling',
+        'Post-Cut CCTV Check',
+        'No-Dig Patch Sealing',
+      ],
     };
-  } else if (serviceKey.includes('emergency')) {
+  } else if (serviceKey.includes('internal')) {
     seoData = {
-      badge: "24/7 Rapid Response Unit",
-      title: `24/7 Emergency Plumber in ${activeTown}`,
-      desc: `Immediate 60-minute dispatch for burst pipes, flooding, leaking stopcocks, and boiler breakdowns across ${activeTown}. Available 24 hours a day, 365 days a year.`,
-      photo: "/team-photo.webp",
-      photoTag: `24/7 Emergency Callout Plumber in ${activeTown}`,
-      chips: ["Burst Pipe Isolation", "Emergency Leak Stoppage", "Flooding Mitigation", "60-Min Target Arrival"]
+      badge: 'Fast Internal Clearance',
+      title: `Internal Blocked Toilets & Sinks in ${activeTown}`,
+      desc: `Clean, rapid clearance for blocked toilets, kitchen sinks, baths, showers, and internal soil stacks across ${activeTown} with £0 call-out fees.`,
+      photo: '/blocked-toilet.webp',
+      photoTag: `Internal Toilet & Sink Unblocking in ${activeTown}`,
+      chips: [
+        'Blocked Toilets & Stacks',
+        'Kitchen Sinks & Traps',
+        'Baths & Slow Showers',
+        'Clean & Mess-Free',
+      ],
     };
   }
 
@@ -82,7 +113,6 @@ const ContactSection = ({
   return (
     <section id="contact" className="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/80 relative">
       <div className="container mx-auto px-4 relative z-10">
-
         {/* SECTION HEADER */}
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#A6892C]/10 border border-[#A6892C]/25 text-[#A6892C] font-bold text-xs uppercase tracking-wider mb-3">
@@ -102,14 +132,12 @@ const ContactSection = ({
 
         {/* 2-COLUMN BALANCED LAYOUT */}
         <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-
-          {/* LEFT 7 COLS: SPACIOUS PHOTO, SEO CHIPS & DIRECT CALL */}
+          {/* LEFT 7 COLS: PHOTO, SEO CHIPS & DIRECT CALL */}
           <div className="lg:col-span-7 space-y-6">
-
             {/* 4:3 RATIO STANDALONE PHOTO VIEWPORT */}
             <div className="relative rounded-3xl overflow-hidden bg-slate-900 border-2 border-white shadow-xl aspect-[4/3] w-full">
-              <img 
-                src={activePhoto} 
+              <img
+                src={activePhoto}
                 alt={seoData.photoTag}
                 loading="lazy"
                 className="w-full h-full object-cover object-center"
@@ -118,15 +146,17 @@ const ContactSection = ({
               {/* LOCATION/STATUS BADGE OVERLAY */}
               <div className="absolute bottom-4 left-4 right-4 sm:right-auto bg-slate-950/85 backdrop-blur-md border border-white/10 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2.5 shadow-lg">
                 <MapPin className="w-4 h-4 text-[#A6892C] flex-shrink-0" />
-                <span className="truncate">Active Coverage: <strong className="text-white font-bold">{activeTown}</strong> &amp; Surrounding Parishes</span>
+                <span className="truncate">
+                  Active Coverage: <strong className="text-white font-bold">{activeTown}</strong> &amp; CV9 / CV10 Villages
+                </span>
               </div>
             </div>
 
             {/* SERVICE SPECIFIC SEO CHIPS */}
             <div className="flex flex-wrap gap-2 pt-1">
               {seoData.chips.map((chip, i) => (
-                <span 
-                  key={i} 
+                <span
+                  key={i}
                   className="bg-white text-slate-700 font-bold text-xs px-3.5 py-1.5 rounded-lg border border-slate-200/80 shadow-sm"
                 >
                   {chip}
@@ -139,18 +169,18 @@ const ContactSection = ({
               <div>
                 <div className="flex items-center gap-2 mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">
                   <Phone className="w-3.5 h-3.5 text-[#A6892C]" />
-                  <span>Direct Dispatch &amp; Free Quote Line</span>
+                  <span>Direct Drainage Dispatch &amp; Free Quote Line</span>
                 </div>
-                <a 
-                  href={`tel:${customPhone.replace(/\s+/g, '')}`} 
+                <a
+                  href={`tel:${customPhone.replace(/\s+/g, '')}`}
                   className="text-2xl sm:text-3xl font-black text-slate-900 hover:text-[#A6892C] transition-colors block"
                 >
                   {customPhone}
                 </a>
               </div>
 
-              <a 
-                href={`tel:${customPhone.replace(/\s+/g, '')}`} 
+              <a
+                href={`tel:${customPhone.replace(/\s+/g, '')}`}
                 className="inline-flex items-center gap-2 bg-[#A6892C] hover:bg-[#c4a030] text-slate-950 font-black text-sm uppercase tracking-wider px-6 py-3.5 rounded-xl shadow transition-all duration-200 hover:-translate-y-0.5 flex-shrink-0"
               >
                 <span>Call Now</span>
@@ -166,11 +196,11 @@ const ContactSection = ({
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-0.5">Email Support</p>
-                  <a 
-                    href="mailto:info@rkm247.co.uk" 
+                  <a
+                    href="mailto:info@no2experts.co.uk"
                     className="text-xs sm:text-sm font-bold text-slate-900 hover:text-[#A6892C] transition-colors block truncate"
                   >
-                    info@rkm247.co.uk
+                    info@no2experts.co.uk
                   </a>
                 </div>
               </div>
@@ -180,8 +210,8 @@ const ContactSection = ({
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-0.5">Response Guarantee</p>
-                  <p className="text-sm font-extrabold text-slate-900">Under 60 Minutes</p>
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-0.5">Target Arrival</p>
+                  <p className="text-sm font-extrabold text-slate-900">60–90 Minutes</p>
                 </div>
               </div>
             </div>
@@ -192,24 +222,21 @@ const ContactSection = ({
                 <CheckCircle2 className="w-4 h-4 text-[#A6892C]" /> £0 Call-Out Charges
               </span>
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-[#A6892C]" /> 24/7 Availability
+                <CheckCircle2 className="w-4 h-4 text-[#A6892C]" /> Pay on Completion
               </span>
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-[#A6892C]" /> Gas Safe &amp; Drainage Insured
+                <ShieldCheck className="w-4 h-4 text-[#A6892C]" /> £5M Drainage Insured
               </span>
             </div>
-
           </div>
 
-          {/* RIGHT 5 COLS: CALENDAR BOOKING CARD */}
+          {/* RIGHT 5 COLS: BOOKING CARD */}
           <div className="lg:col-span-5">
             <div className="bg-white rounded-2xl p-2 sm:p-4 border border-slate-200/80 shadow-lg">
               <BookingCard />
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

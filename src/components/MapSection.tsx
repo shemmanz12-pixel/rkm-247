@@ -21,43 +21,32 @@ const MapSection = ({ townSlug, serviceSlug }: MapSectionProps) => {
   const locationName =
     townData?.name ||
     (cleanTownKey
-      ? cleanTownKey.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')
-      : 'Coalville');
+      ? cleanTownKey
+          .split('-')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ')
+      : 'Atherstone');
 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [iframeLoaded, setIframeLoaded] = useState(false);
 
-  const isDrainagePage = [
-    'drain-unblocking',
-    'blocked-drain-clearing',
-    'emergency-drain-unblocking',
-    'outside-drain-unblocking',
-    'blocked-toilet',
-  ].includes(cleanServiceKey);
+  let heading = `Local Drainage Engineers in ${locationName}`;
+  let body = `We provide 24/7 drain unblocking, high-pressure water jetting, internal blockage clearance, HD CCTV drain surveys, root cutting, and no-dig relining across ${locationName} and surrounding CV9 & CV10 villages.`;
+  let radiusNote = `Rapid Drainage Response Around ${locationName}`;
+  let coverageNote = `Covering Atherstone CV9, Nuneaton CV10 & surrounding North Warwickshire villages`;
 
-  const isHeatingPage = ['heating', 'heating-repairs'].includes(cleanServiceKey);
-  const isLeakPage = cleanServiceKey === 'leak-detection';
-  const isEmergencyPage = cleanServiceKey === 'emergency-plumber';
-
-  let heading = `Local Engineers in ${locationName}`;
-  let body = `Our team is currently responding to calls in ${locationName} and the surrounding villages. We aim for a 60-minute arrival for all emergency plumbing and heating repairs.`;
-  let radiusNote = `Rapid Response Radius: 20 Miles from ${locationName}`;
-  let coverageNote = `Covering LE65, LE67, DE11, DE12 and all North West Leicestershire postcodes`;
-
-  if (isDrainagePage) {
-    heading = `Local Drain Unblocking in ${locationName}`;
-    body = `We provide drain unblocking in ${locationName} and surrounding areas, covering blocked drains, blocked toilets, sinks, gullies and outside drains with fast local response.`;
-    radiusNote = `Fast Drainage Response Around ${locationName}`;
-    coverageNote = `Covering North West Leicestershire including LE65, LE67, DE11 and DE12`;
-  } else if (isHeatingPage) {
-    heading = `Local Heating Repairs in ${locationName}`;
-    body = `Our team provides heating repairs in ${locationName} and nearby areas, including radiator faults, low pressure, heating breakdowns and loss of hot water.`;
-  } else if (isLeakPage) {
-    heading = `Local Leak Detection in ${locationName}`;
-    body = `We provide leak detection in ${locationName} and surrounding areas, helping locate hidden plumbing leaks quickly and safely.`;
-  } else if (isEmergencyPage) {
-    heading = `Emergency Plumber Coverage in ${locationName}`;
-    body = `We provide fast emergency plumber callouts in ${locationName} and nearby villages for urgent leaks, burst pipes, blocked toilets and other plumbing emergencies.`;
+  if (cleanServiceKey === 'cctv-drain-survey') {
+    heading = `HD CCTV Drain Surveys in ${locationName}`;
+    body = `We carry out full HD CCTV drain inspections, homebuyer drainage surveys, Severn Trent build-over checks, and insurance reports across ${locationName} and nearby villages.`;
+  } else if (cleanServiceKey === 'drain-relining' || cleanServiceKey === 'drain-repairs') {
+    heading = `No-Dig Drain Relining & Repairs in ${locationName}`;
+    body = `We provide structural CIPP patch relining, full-length drain lining, and collapsed pipe repairs across ${locationName} without excavating driveways or gardens.`;
+  } else if (cleanServiceKey === 'root-cutting') {
+    heading = `Mechanical Root Cutting in ${locationName}`;
+    body = `We clear invasive tree roots and heavy limescale from clay and pitch fibre drains across ${locationName} using rotary root cutting equipment and high-pressure jetting.`;
+  } else if (cleanServiceKey === 'internal-blockages') {
+    heading = `Internal Blocked Toilets & Sinks in ${locationName}`;
+    body = `We provide fast, clean clearance for blocked toilets, kitchen sinks, baths, showers, and internal soil stacks across ${locationName} and surrounding CV9 / CV10 postcodes.`;
   }
 
   useEffect(() => {
@@ -68,7 +57,7 @@ const MapSection = ({ townSlug, serviceSlug }: MapSectionProps) => {
     }
 
     const obs = new IntersectionObserver(
-      entries => {
+      (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setIframeLoaded(true);
@@ -85,7 +74,7 @@ const MapSection = ({ townSlug, serviceSlug }: MapSectionProps) => {
   }, []);
 
   // Generate a dynamic Google Maps Embed URL based on the location name
-  const dynamicMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(locationName + ', UK')}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
+  const dynamicMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(locationName + ', Warwickshire, UK')}&t=&z=12&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <section id="map" className="py-24 bg-white border-t border-gray-100 relative overflow-hidden">
@@ -122,7 +111,7 @@ const MapSection = ({ townSlug, serviceSlug }: MapSectionProps) => {
               height="100%"
               style={{ border: 0 }}
               loading="lazy"
-              title={`RKM Plumbing Service Area Map - ${locationName}`}
+              title={`No2 Drainage Experts Service Area Map - ${locationName}`}
               className="grayscale-[20%] contrast-[1.1]"
             />
           ) : (
@@ -138,7 +127,7 @@ const MapSection = ({ townSlug, serviceSlug }: MapSectionProps) => {
               width="100%"
               height="100%"
               style={{ border: 0 }}
-              title={`RKM Plumbing Service Area Map - ${locationName}`}
+              title={`No2 Drainage Experts Service Area Map - ${locationName}`}
             />
           </noscript>
         </div>

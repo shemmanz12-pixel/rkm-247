@@ -13,7 +13,7 @@ function generateSitemap() {
     name: 'generate-sitemap',
     // closeBundle runs after Vite has finished writing the dist folder
     closeBundle() {
-      const hostname = 'https://rkm247.co.uk';
+      const hostname = 'https://no2experts.co.uk';
       const today = new Date().toISOString().split('T')[0]; // Format: YYYY-MM-DD
       
       // Build the XML structure

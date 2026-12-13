@@ -1,33 +1,48 @@
 import { useState } from 'react';
 import { useLocation, useParams } from 'react-router-dom';
 import { Phone, Calendar, ChevronDown, Send, MapPin, Mail } from 'lucide-react';
-import { towns } from '../townConfig'; 
+import { towns } from '../townConfig';
 
 const StickyFooter = () => {
   const params = useParams();
   const location = useLocation();
 
-  // Widget state (tooltip popup state removed)
+  // Widget state
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState('');
   const [addressArea, setAddressArea] = useState('');
-  const [service, setService] = useState('Emergency Plumbing');
+  const [service, setService] = useState('Emergency Blocked Drain (24/7)');
   const [message, setMessage] = useState('');
   const [consent, setConsent] = useState(true);
 
-  // Target WhatsApp mobile number (UK format without leading 0)
+  // Target WhatsApp mobile number (UK format without leading 0 - update if using a separate SIM)
   const targetWhatsApp = '447848969229';
 
   // Route matching logic
   const pathParts = location.pathname.split('/').filter(Boolean);
-  const slugFromPath = pathParts[pathParts.length - 1]; 
+  const slugFromPath = pathParts[pathParts.length - 1];
   const activeSlug = params.townSlug || params.town || slugFromPath || '';
 
   const normalize = (value: string) => value.toLowerCase().replace('.html', '').trim();
   const cleanTownKey = normalize(activeSlug);
   const townData = towns[cleanTownKey];
-  const customPhone = townData?.phone || "01530 654 062";
-  const displayTown = townData?.name || (cleanTownKey ? cleanTownKey.charAt(0).toUpperCase() + cleanTownKey.slice(1) : "");
+  const customPhone = townData?.phone || '01827 802163';
+  const displayTown =
+    townData?.name ||
+    (cleanTownKey
+      ? cleanTownKey
+          .split('-')
+          .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+          .join(' ')
+      : '');
+
+  const handleScrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      e.preventDefault();
+      contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   const handleWhatsAppSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -38,7 +53,7 @@ const StickyFooter = () => {
     }
 
     if (!addressArea.trim()) {
-      alert('Please enter your address or area');
+      alert('Please enter your address or postcode');
       return;
     }
 
@@ -47,13 +62,13 @@ const StickyFooter = () => {
       return;
     }
 
-    const formattedText = 
-      `*New WhatsApp Lead (RKM Plumbing & Heating)*\n\n` +
+    const formattedText =
+      `*New WhatsApp Lead (No2 Drainage Experts)*\n\n` +
       `*Name:* ${name.trim()}\n` +
       `*Address/Area:* ${addressArea.trim()}\n` +
       `*Service Required:* ${service}\n` +
-      (displayTown ? `*Target Town:* ${displayTown}\n` : '') +
-      `*Job Details:* ${message.trim() || 'No additional details provided'}`;
+      (displayTown ? `*Target Area:* ${displayTown}\n` : '') +
+      `*Drainage Details:* ${message.trim() || 'No additional details provided'}`;
 
     const waUrl = `https://api.whatsapp.com/send/?phone=${targetWhatsApp}&text=${encodeURIComponent(formattedText)}&type=phone_number&app_absent=0`;
     window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -63,7 +78,7 @@ const StickyFooter = () => {
     <>
       {/* Mobile Backdrop Overlay - closes popup if tapped outside */}
       {isOpen && (
-        <div 
+        <div
           onClick={() => setIsOpen(false)}
           className="fixed inset-0 bg-black/40 backdrop-blur-[1px] z-[105]"
           aria-hidden="true"
@@ -73,9 +88,8 @@ const StickyFooter = () => {
       {/* WhatsApp Query Modal */}
       {isOpen && (
         <div className="fixed right-3 bottom-[76px] sm:bottom-[86px] z-[110] w-[calc(100vw-1.5rem)] max-w-[360px] max-h-[82vh] overflow-y-auto rounded-2xl bg-white shadow-2xl border border-gray-200 transition-all duration-200 animate-in fade-in slide-in-from-bottom-3">
-          
           {/* Header */}
-          <div 
+          <div
             onClick={() => setIsOpen(false)}
             className="flex items-center justify-between bg-slate-900 px-4 py-3 text-white cursor-pointer hover:bg-slate-800 transition-colors"
           >
@@ -84,15 +98,15 @@ const StickyFooter = () => {
                 24/7
               </div>
               <div className="min-w-0">
-                <h4 className="text-sm font-bold leading-tight truncate">WhatsApp RKM</h4>
+                <h4 className="text-sm font-bold leading-tight truncate">WhatsApp No2 Drainage</h4>
                 <p className="text-[11px] text-[#A6892C] font-semibold truncate">
-                  {displayTown ? `Serving ${displayTown} & Surrounding Areas` : 'Fast Direct Response'}
+                  {displayTown ? `Serving ${displayTown} & CV9 / CV10` : 'Atherstone CV9 & North Warwickshire'}
                 </p>
               </div>
             </div>
 
-            <button 
-              type="button" 
+            <button
+              type="button"
               aria-label="Close widget"
               className="text-gray-300 hover:text-white p-1"
             >
@@ -104,13 +118,13 @@ const StickyFooter = () => {
             {/* Operator / Lead Context Message */}
             <div className="flex gap-2.5 mb-3">
               <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A6892C] text-slate-900 font-black text-[10px]">
-                HQ
+                NO2
               </div>
               <div className="rounded-2xl rounded-tl-none bg-white p-2.5 text-xs leading-relaxed text-gray-700 shadow-sm border border-gray-200">
-                <span className="font-semibold text-slate-900">WhatsApp RKM</span> for 
-                <span className="font-semibold text-amber-700"> Emergency Callouts</span>, 
-                <span className="font-semibold text-slate-900"> Boiler Quotes</span> &amp; 
-                <span className="font-semibold text-slate-900"> Online Bookings</span>. Works on mobile &amp; web!
+                <span className="font-semibold text-slate-900">Message No2 Drainage Experts</span> for{' '}
+                <span className="font-semibold text-amber-700">24/7 Emergency Unblocking</span>,{' '}
+                <span className="font-semibold text-slate-900">CCTV Drain Surveys</span> &amp;{' '}
+                <span className="font-semibold text-slate-900">Fixed Quotes</span>. £0 call-out fee!
               </div>
             </div>
 
@@ -122,10 +136,10 @@ const StickyFooter = () => {
                   onChange={(e) => setService(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-xs font-semibold text-gray-800 focus:border-[#A6892C] focus:outline-none focus:ring-1 focus:ring-[#A6892C]"
                 >
-                  <option value="Emergency Plumbing">🚨 Emergency Plumbing</option>
-                  <option value="New Boiler / Boiler Quote">🔥 Boiler Quotes &amp; Repairs</option>
-                  <option value="External Drain Unblocking">🚰 External Drain Unblocking</option>
-                  <option value="Book Online / General Plumbing">📅 Book Appointment / General Work</option>
+                  <option value="Emergency Blocked Drain (24/7)">🚨 Emergency Blocked Drain / Jetting</option>
+                  <option value="Internal Blocked Toilet, Sink or Bath">🚽 Internal Toilet, Sink or Bath</option>
+                  <option value="HD CCTV Drain Survey / Report">📹 HD CCTV Drain Survey / Quote</option>
+                  <option value="Root Cutting or No-Dig Drain Relining">🛠️ Root Cutting or No-Dig Relining</option>
                 </select>
               </div>
 
@@ -147,7 +161,7 @@ const StickyFooter = () => {
                 <input
                   type="text"
                   required
-                  placeholder="Address or Area *"
+                  placeholder="Address or Postcode (e.g. CV9) *"
                   value={addressArea}
                   onChange={(e) => setAddressArea(e.target.value)}
                   className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-base sm:text-xs text-gray-800 placeholder-gray-400 focus:border-[#A6892C] focus:outline-none focus:ring-1 focus:ring-[#A6892C]"
@@ -157,7 +171,7 @@ const StickyFooter = () => {
               <div>
                 <textarea
                   rows={2}
-                  placeholder="Write job description..."
+                  placeholder="Describe the blocked drain or issue..."
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="w-full resize-none rounded-lg border border-gray-300 bg-white px-3 py-2 text-base sm:text-xs text-gray-800 placeholder-gray-400 focus:border-[#A6892C] focus:outline-none focus:ring-1 focus:ring-[#A6892C]"
@@ -186,7 +200,7 @@ const StickyFooter = () => {
               <div className="pt-2 text-center border-t border-gray-200 mt-2 space-y-1">
                 <div>
                   <a
-                    href={`mailto:info@rkm247.co.uk?subject=${encodeURIComponent(
+                    href={`mailto:info@no2experts.co.uk?subject=${encodeURIComponent(
                       service + (displayTown ? ` - ${displayTown}` : '')
                     )}&body=${encodeURIComponent(
                       `Name: ${name || 'N/A'}\nAddress/Area: ${addressArea || 'N/A'}\n\nDetails: ${message || ''}`
@@ -194,14 +208,14 @@ const StickyFooter = () => {
                     className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 hover:text-[#A6892C] transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5 text-[#A6892C]" />
-                    <span>Prefer email? Send to info@rkm247.co.uk</span>
+                    <span>Prefer email? Send to info@no2experts.co.uk</span>
                   </a>
                 </div>
 
                 <p className="text-[10px] text-slate-500">
                   Or call 24/7:{' '}
-                  <a 
-                    href={`tel:${customPhone.replace(/\s+/g, '')}`} 
+                  <a
+                    href={`tel:${customPhone.replace(/\s+/g, '')}`}
                     className="font-bold text-[#A6892C] hover:underline"
                   >
                     {customPhone}
@@ -214,16 +228,12 @@ const StickyFooter = () => {
       )}
 
       {/* Main Sticky Bottom Bar */}
-      <div 
-        className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-2 sm:p-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_20px_-3px_rgba(0,0,0,0.12)] z-[100]"
-      >
+      <div className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 p-2 sm:p-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-10px_20px_-3px_rgba(0,0,0,0.12)] z-[100]">
         <div className="relative flex items-center gap-2 sm:gap-3 max-w-4xl mx-auto">
-          
-          {/* BOOK ONLINE BUTTON */}
-          <a 
-            href="https://calendar.app.google/pbb7EJraxjMQd1xS9" 
-            target="_blank"
-            rel="noopener noreferrer"
+          {/* FREE QUOTE BUTTON */}
+          <a
+            href="#contact"
+            onClick={handleScrollToContact}
             className="flex-1 min-w-0 bg-slate-900 hover:bg-slate-800 text-white font-black py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 shadow-md active:scale-[0.98] transition-all border border-slate-800"
           >
             <div className="bg-white/10 p-1 sm:p-1.5 rounded-full shrink-0">
@@ -231,17 +241,17 @@ const StickyFooter = () => {
             </div>
             <div className="flex flex-col items-start leading-none min-w-0 truncate">
               <span className="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-[#A6892C] mb-0.5">
-                Book Online
+                £0 Call-Out
               </span>
               <span className="text-xs sm:text-sm font-black tracking-tight whitespace-nowrap truncate">
-                Schedule Visit
+                Free Quote
               </span>
             </div>
           </a>
 
           {/* CALL 24/7 BUTTON */}
-          <a 
-            href={`tel:${customPhone.replace(/\s+/g, '')}`} 
+          <a
+            href={`tel:${customPhone.replace(/\s+/g, '')}`}
             className="flex-1 min-w-0 bg-[#A6892C] hover:bg-[#b5952f] text-slate-950 font-black py-2 sm:py-2.5 px-2 sm:px-3 rounded-xl flex items-center justify-center gap-1.5 sm:gap-2 shadow-md active:scale-[0.98] transition-all border border-[#927725]"
           >
             <div className="bg-slate-950/10 p-1 sm:p-1.5 rounded-full shrink-0">
@@ -262,18 +272,16 @@ const StickyFooter = () => {
             <button
               type="button"
               onClick={() => setIsOpen((prev) => !prev)}
-              aria-label="WhatsApp RKM for Emergency Plumbing, Boiler Quotes and Drain Unblocking"
+              aria-label="WhatsApp No2 Drainage Experts for Emergency Drain Unblocking and CCTV Surveys"
               className={`h-[44px] w-[44px] sm:h-[48px] sm:w-[48px] rounded-xl flex items-center justify-center transition-all shadow-md active:scale-95 ${
-                isOpen 
-                  ? 'bg-slate-900 text-white' 
-                  : 'bg-[#25D366] text-white hover:bg-[#20ba59]'
+                isOpen ? 'bg-slate-900 text-white' : 'bg-[#25D366] text-white hover:bg-[#20ba59]'
               }`}
             >
               {isOpen ? (
                 <ChevronDown className="w-5 h-5 sm:w-6 sm:h-6" />
               ) : (
-                <svg 
-                  viewBox="0 0 24 24" 
+                <svg
+                  viewBox="0 0 24 24"
                   className="w-5 h-5 sm:w-6 sm:h-6 fill-white text-white drop-shadow-sm"
                   aria-hidden="true"
                 >
@@ -282,7 +290,6 @@ const StickyFooter = () => {
               )}
             </button>
           </div>
-
         </div>
       </div>
     </>

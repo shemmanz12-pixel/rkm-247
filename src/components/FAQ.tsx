@@ -45,13 +45,13 @@ const FAQ = ({ townSlug, serviceSlug }: FAQProps) => {
       .filter(Boolean)
       .map((w: string) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(' ') ||
-    'Coalville';
+    'Atherstone';
 
-  const phone = townData?.phone || '01530 654 062';
+  const phone = townData?.phone || '01827 802163';
 
   const postcodes = townData?.postcodes?.length
     ? townData.postcodes.join(', ')
-    : 'LE67, LE65';
+    : 'CV9, CV10';
 
   // Dynamically find the 3 genuinely closest towns (same postcode district first, then GPS distance)
   const nearbyTowns = useMemo(() => {
@@ -77,7 +77,7 @@ const FAQ = ({ townSlug, serviceSlug }: FAQProps) => {
 
     return candidates.length > 0
       ? `${candidates.join(', ')} and surrounding areas`
-      : 'surrounding local villages';
+      : 'surrounding CV9 & CV10 villages';
   }, [cleanTownKey, townData, townName]);
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -87,11 +87,10 @@ const FAQ = ({ townSlug, serviceSlug }: FAQProps) => {
   };
 
   const faqSets = useMemo(() => {
-    // 1. Drain Unblocking & Specialist Drainage FAQs
     const drainFAQs: FAQItem[] = [
       {
         question: `Do you provide 24/7 emergency drain unblocking in ${townName}?`,
-        answer: `Yes, we provide 24/7 emergency drain unblocking and external drain cleaning across ${townName} and ${postcodes}, typically arriving within 60–90 minutes. We use commercial high-pressure water jetting to clear blocked outside drains, overflowing manholes, gullies, and main sewer lines.`,
+        answer: `Yes, No2 Drainage Experts provides 24/7 emergency drain unblocking and external drain cleaning across ${townName} and ${postcodes}, typically arriving within 60–90 minutes. We use commercial high-pressure water jetting to clear blocked outside drains, overflowing manholes, gullies, and main sewer lines.`,
       },
       {
         question: `How much does it cost to unblock a drain in ${townName}, and is the work guaranteed?`,
@@ -131,152 +130,46 @@ const FAQ = ({ townSlug, serviceSlug }: FAQProps) => {
       },
     ];
 
-    // 2. Emergency Plumbing FAQs
-    const emergencyPlumberFAQs: FAQItem[] = [
-      {
-        question: `Do you provide a 24/7 emergency plumber in ${townName}?`,
-        answer: `Yes, we offer round-the-clock emergency plumbing across ${townName} 365 days a year. We handle burst pipes, severe ceiling leaks, failed stopcocks, overflowing toilets, and boiler breakdowns.`,
-      },
-      {
-        question: `How quickly can an emergency plumber arrive in ${townName}?`,
-        answer: `Our response target is within 60 minutes across ${townName}, ${nearbyTowns}, and postal districts ${postcodes}.`,
-      },
-      {
-        question: `Do you charge call out fees for emergency callouts in ${townName}?`,
-        answer: `No. We maintain a strict £0 call-out fee policy in ${townName}. You receive an upfront, honest quote before we begin any emergency repairs.`,
-      },
-      {
-        question: `What plumbing emergencies do you fix in ${townName}?`,
-        answer: `We attend burst copper and plastic pipes, dripping stopcocks, emergency water isolation, leaking radiators, failing immersion heaters, and urgent domestic drainage problems in ${townName}.`,
-      },
-      {
-        question: `Are your emergency engineers certified and insured in ${townName}?`,
-        answer: `Yes, all our engineers are fully insured, highly qualified, and Gas Safe registered (#987039) where heating and boiler work is involved.`,
-      },
-    ];
-
-    // 3. Leak Detection FAQs
-    const leakDetectionFAQs: FAQItem[] = [
-      {
-        question: `How do you find hidden water leaks in ${townName}?`,
-        answer: `We utilize non-invasive trace and access methods in ${townName}, including acoustic pipe listening equipment, thermal imaging cameras, and moisture meters to pinpoint leaks behind plasterboard or beneath floorboards without destructive digging.`,
-      },
-      {
-        question: `What are the common signs of a hidden leak in my ${townName} home?`,
-        answer: `Signs include damp spots on walls or ceilings, unexplained drops in boiler pressure, spinning water meters when taps are turned off, warm floor patches, and musty odours.`,
-      },
-      {
-        question: `Do you repair the pipe once the leak is detected in ${townName}?`,
-        answer: `Yes, once located, our plumbers isolate the supply, access the damaged section cleanly, and replace or repair the pipework to prevent further structural damage.`,
-      },
-      {
-        question: `Do you charge a call out fee for leak detection in ${townName}?`,
-        answer: `No. We operate with £0 call-out fees across ${townName} and provide full diagnostic reports suitable for home insurance claims.`,
-      },
-    ];
-
-    // 4. Heating & Boiler FAQs
-    const heatingFAQs: FAQItem[] = [
-      {
-        question: `Do you provide boiler repairs and central heating maintenance in ${townName}?`,
-        answer: `Yes, we provide Gas Safe (#987039) boiler installations, servicing, breakdown repairs, radiator power flushing, pump replacements, and thermostat upgrades across ${townName}, ${nearbyTowns}.`,
-      },
-      {
-        question: `Can you fix cold radiators and circulation issues in ${townName}?`,
-        answer: `Yes, we diagnose radiator cold spots, air locks, sludge build-up, and faulty thermostatic valves (TRVs) to restore balanced heating efficiency across ${townName}.`,
-      },
-      {
-        question: `What should I do if my boiler loses pressure in ${townName}?`,
-        answer: `If topping up your filling loop does not resolve the issue, you likely have an internal expansion vessel fault or a hidden central heating leak. Our engineers can diagnose and fix this rapidly in ${townName}.`,
-      },
-      {
-        question: `Do you charge a call out fee for heating diagnostics in ${townName}?`,
-        answer: `No. We offer £0 call-out fees in ${townName}. You only pay for the inspection, diagnostics, and repairs completed.`,
-      },
-    ];
-
-    // 5. General Plumbing FAQs
-    const plumbingFAQs: FAQItem[] = [
-      {
-        question: `What plumbing services do you offer in ${townName}?`,
-        answer: `We cover all domestic plumbing across ${townName}, including leaking taps, running toilets, waste pipe repairs, shower installations, washing machine hookups, radiator moves, and emergency callouts.`,
-      },
-      {
-        question: `Do you charge call out fees for routine plumbing jobs in ${townName}?`,
-        answer: `No. We operate with £0 call-out fees throughout ${townName}. You only pay for the actual labour and materials required for your job.`,
-      },
-      {
-        question: `Are you an independent local business covering ${townName}?`,
-        answer: `Yes, RKM is a trusted local business serving homeowners, landlords, and local commercial properties across ${townName}, ${nearbyTowns}, and postcode districts ${postcodes}.`,
-      },
-      {
-        question: `Do you provide free estimates for plumbing work in ${townName}?`,
-        answer: `Yes, we provide free, upfront, transparent estimates with no obligation before any repair or installation begins.`,
-      },
-    ];
-
-    const drainSet = {
+    const defaultSet = {
       heading: `Frequently Asked Drainage Questions in ${townName}`,
       subheading: `Clear answers on blocked drains, pricing, buildings insurance, HD CCTV surveys, and no-dig relining across ${townName}`,
       items: drainFAQs,
     };
 
-    const heatingSet = {
-      heading: `Heating & Boiler Servicing FAQ in ${townName}`,
-      subheading: `Boiler breakdown diagnostics, radiator fixes, and heating repairs in ${townName}`,
-      items: heatingFAQs,
-    };
-
-    const emergencySet = {
-      heading: `Emergency Plumbing FAQ in ${townName}`,
-      subheading: `24/7 callout policies, response times, and emergency rates in ${townName}`,
-      items: emergencyPlumberFAQs,
-    };
-
-    const leakSet = {
-      heading: `Water Leak Detection FAQ in ${townName}`,
-      subheading: `Non-invasive trace & access leak pinpointing advice for ${townName}`,
-      items: leakDetectionFAQs,
-    };
-
-    const plumbingSet = {
-      heading: `Plumbing & Heating FAQ in ${townName}`,
-      subheading: `Common questions regarding domestic repairs, quotes, and callouts in ${townName}`,
-      items: plumbingFAQs,
-    };
-
     return {
-      'drain-unblocking': drainSet,
-      'blocked-drain-clearing': drainSet,
-      'emergency-drain-unblocking': drainSet,
-      'blocked-toilet': drainSet,
-      'outside-drain-unblocking': drainSet,
-      'cctv-drain-surveys': drainSet,
-      'drain-relining': drainSet,
-      'drain-root-cutting': drainSet,
-      'emergency-plumber': emergencySet,
-      'emergency-plumbing': emergencySet,
-      'emergency-repairs': emergencySet,
-      '24-7-plumber': emergencySet,
-      'burst-pipe-repair': emergencySet,
-      'leak-detection': leakSet,
-      'water-leak-detection': leakSet,
-      'trace-and-access': leakSet,
-      'hidden-leak-detection': leakSet,
-      heating: heatingSet,
-      'heating-repairs': heatingSet,
-      'heating-engineer': heatingSet,
-      'central-heating': heatingSet,
-      'central-heating-repairs': heatingSet,
-      'radiator-repairs': heatingSet,
-      'boiler-installs': heatingSet,
-      plumber: plumbingSet,
-      'local-plumber': plumbingSet,
-      default: {
-        heading: `Frequently Asked Questions in ${townName}`,
-        subheading: `Trusted plumbing, heating & drainage advice for ${townName}`,
-        items: plumbingFAQs,
+      'blocked-drains': defaultSet,
+      'drain-unblocking': defaultSet,
+      'drain-jetting': {
+        heading: `High-Pressure Drain Jetting FAQ in ${townName}`,
+        subheading: `Answers on water jetting, blocked manholes, descaling, and fixed pricing in ${townName}`,
+        items: drainFAQs,
       },
+      'internal-blockages': {
+        heading: `Blocked Toilets, Sinks & Baths FAQ in ${townName}`,
+        subheading: `Fast, clean internal blockage clearance advice for homes & businesses in ${townName}`,
+        items: drainFAQs,
+      },
+      'cctv-drain-survey': {
+        heading: `HD CCTV Drain Survey FAQ in ${townName}`,
+        subheading: `Homebuyer surveys, Severn Trent build-over checks, and insurance reports in ${townName}`,
+        items: drainFAQs,
+      },
+      'root-cutting': {
+        heading: `Mechanical Root Cutting FAQ in ${townName}`,
+        subheading: `Tree root removal, clay pipe descaling, and preventative drain care in ${townName}`,
+        items: drainFAQs,
+      },
+      'drain-relining': {
+        heading: `No-Dig Drain Relining FAQ in ${townName}`,
+        subheading: `CIPP patch lining, structural repairs, and insurance-backed solutions in ${townName}`,
+        items: drainFAQs,
+      },
+      'drain-repairs': {
+        heading: `Structural Drain Repairs FAQ in ${townName}`,
+        subheading: `Collapsed pipes, gully repairs, rat flaps, and anti-flood valves in ${townName}`,
+        items: drainFAQs,
+      },
+      default: defaultSet,
     };
   }, [townName, postcodes, nearbyTowns]);
 
@@ -367,7 +260,7 @@ const FAQ = ({ townSlug, serviceSlug }: FAQProps) => {
         <div className="mt-8 bg-white rounded-xl p-4 sm:p-5 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <div>
             <p className="text-slate-900 font-bold text-sm">Have a question not answered here?</p>
-            <p className="text-slate-500 text-xs">Speak directly with an on-call engineer in {townName} 24/7.</p>
+            <p className="text-slate-500 text-xs">Speak directly with an on-call drainage specialist in {townName} 24/7.</p>
           </div>
 
           <a

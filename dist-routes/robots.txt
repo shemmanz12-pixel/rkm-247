@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rkm247.co.uk/sitemap.xml
+Sitemap: https://no2experts.co.uk/sitemap.xml

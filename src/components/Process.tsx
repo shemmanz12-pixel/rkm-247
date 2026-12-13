@@ -2,37 +2,36 @@ import { Phone, ClipboardCheck, Wrench, ShieldCheck, ArrowRight } from 'lucide-r
 
 const Process = () => {
   const steps = [
-    { 
-      number: "1",
-      icon: Phone, 
-      title: 'Contact Us 24/7', 
-      desc: 'Call or book online. Tell us what you need, whether it is an emergency leak, boiler failure, or drain blockage.' 
+    {
+      number: '1',
+      icon: Phone,
+      title: 'Contact Us 24/7',
+      desc: 'Call 01827 802163 or message on WhatsApp. Tell us whether you have a blocked drain, overflowing manhole, or need a CCTV survey.',
     },
-    { 
-      number: "2",
-      icon: ClipboardCheck, 
-      title: 'Honest Assessment', 
-      desc: 'Our local engineer arrives with £0 call-out charge, inspects the fault, and gives a clear fixed quote before work starts.' 
+    {
+      number: '2',
+      icon: ClipboardCheck,
+      title: '£0 Call-Out Inspection',
+      desc: 'Our local engineer arrives in 60–90 minutes with zero call-out charge, assesses the blockage, and gives a clear fixed quote first.',
     },
-    { 
-      number: "3",
-      icon: Wrench, 
-      title: 'Quality Completion', 
-      desc: 'Work is carried out to certified trade standards using premium materials, fully tested for leaks, flow, and safety.' 
+    {
+      number: '3',
+      icon: Wrench,
+      title: 'Jetting, CCTV & Repairs',
+      desc: 'We clear the blockage with high-pressure water jetting or mechanical root cutting, and verify full flow with HD CCTV cameras.',
     },
-    { 
-      number: "4",
-      icon: ShieldCheck, 
-      title: 'Payment & Guarantee', 
-      desc: 'Pay on completion by card, bank transfer, or spread the cost with flexible boiler finance. Full warranty provided.' 
-    }
+    {
+      number: '4',
+      icon: ShieldCheck,
+      title: 'Pay on Completion',
+      desc: 'We leave the area clean and washed down. Pay by card or bank transfer only once the drain is flowing, backed by our 28-day guarantee.',
+    },
   ];
 
   return (
     <section id="process" className="py-20 lg:py-28 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-7xl">
-        
-        {/* SECTION HEADER (PHACS Style) */}
+        {/* SECTION HEADER */}
         <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-20">
           <span className="text-xs font-black text-[#A6892C] uppercase tracking-[0.25em] block mb-3">
             How We Work With You
@@ -41,7 +40,7 @@ const Process = () => {
             A Clear Journey From First Call to Finish
           </h2>
           <p className="mt-4 text-slate-500 font-medium text-sm sm:text-base">
-            Simple, honest local plumbing and heating. No call-out charges and no surprise bills.
+            Simple, honest local drainage specialists across Atherstone CV9 &amp; Nuneaton CV10. No call-out charges and no hourly surprises.
           </p>
         </div>
 
@@ -87,7 +86,6 @@ const Process = () => {
             })}
           </div>
         </div>
-
       </div>
     </section>
   );
