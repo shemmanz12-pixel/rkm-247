@@ -171,6 +171,8 @@ const Header = ({ customPhone = "01530 654 062" }: HeaderProps) => {
             <img 
               src="/logo-square.webp" 
               alt="RKM Logo" 
+              width={48}
+              height={48}
               className="w-10 h-10 sm:w-12 sm:h-12 object-contain" 
             />
             <div className="flex flex-col">

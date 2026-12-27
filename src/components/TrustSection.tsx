@@ -10,7 +10,7 @@ const TrustSection = () => {
     },
     {
       icon: <CheckCircle className="w-8 h-8 text-gold-500" />,
-      title: "12 Month Guarantee",
+      title: "3 Month Guarantee",
       description: "We stand by our work. All repairs come with a solid 12-month guarantee."
     },
     {

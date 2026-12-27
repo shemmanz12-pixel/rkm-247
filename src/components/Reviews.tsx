@@ -24,6 +24,7 @@ interface ReviewItem {
   photos?: string[];
   reviewUrl?: string;
   serviceTag?: string;
+  mobileOnly?: boolean;
 }
 
 const TRUSTINDEX_URL = 'https://www.trustindex.io/reviews/rkm247.co.uk';
@@ -76,6 +77,74 @@ const getVerifiedDrainageReviews = (locationName: string): ReviewItem[] => [
     serviceTag: 'Emergency Drain Unblocking',
     text: 'We had a blocked drain pipe that was causing both the toilet and bath to back up. Called at 8pm and they came out immediately to assess the issue. Resolved in under 2 hours, cleared up and working perfectly again, also installed an access point for the future. Massive help and very efficient.',
     reviewUrl: 'https://maps.app.goo.gl/ngVxiZV9qa5vYcYf7',
+  },
+];
+
+// Additional verified Trustindex reviews shown ONLY in the mobile swipe carousel
+const getMobileExtraTrustindexReviews = (locationName: string): ReviewItem[] => [
+  {
+    name: 'Matthew Commons',
+    location: locationName,
+    serviceTag: 'Hot Water Repair',
+    text: 'Arrived on time, very polite and excellent job completed to get my hot water sorted on short notice. Definitely recommend and will use again.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Dan Howitt',
+    location: locationName,
+    serviceTag: 'Blocked Drain',
+    text: 'We had a blocked drain that was causing us issues, RKM sent someone out the next day and sorted the problem within 20 mins. They also advised in the potential root cause and what the next steps should be. Would recommend.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Julie',
+    location: locationName,
+    serviceTag: 'Urgent Callout',
+    text: 'Excellent service from Ryan, prompt response to an urgent call, arrived on time, clean worker, no fuss, job done well and quickly, system checked, no negatives.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Tamara Brown',
+    location: locationName,
+    serviceTag: 'Plumbing Repair',
+    text: 'Excellent service from rkm plumbing, called this morning, came out promptly, fixed my plumbing issue within an hour, great service, great price, will definitely recommend and now my go to plumber. Thanks so much, really appreciated!!!',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Kevin Smith',
+    location: locationName,
+    serviceTag: 'Heating Expansion Tank',
+    text: 'Well, Fantastic experience with Ryan at RKM Plumbing and heating!! He promptly attended my home to look at a Heating Expansion tank issue, he identified the issue that the expansion tank required replacing. Sourced a new tank, fitted it and set up the system, explained everything clearly, I am very happy with the work completed. Will use Ryan for any future requirements, highly recommended and thank you Ryan.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Carole Clarke',
+    location: locationName,
+    serviceTag: 'New Gas Boiler',
+    text: 'We had a new gas boiler fitted today. Brilliant job, thankyou to RKM plumbing Heating & Drainage services.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Charlotte Wilkinson',
+    location: locationName,
+    serviceTag: 'Inspection & Quote',
+    text: 'Highly recommend. Prompt response to my enquiry and came out to review within 24 hours. Very clear re pricing and options for next steps. Many thanks.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
+  },
+  {
+    name: 'Kathy Cheng',
+    location: locationName,
+    serviceTag: 'Boiler & Water Filter',
+    text: 'An exceptionally polite plumber with immense patience and good workmanship. The service took quite a bit of time, but the result was first class and the boiler was finally working after Ryan had taken the trouble to drain all the radiators and reset the boiler to proper working order. Thank you Ryan.',
+    reviewUrl: TRUSTINDEX_URL,
+    mobileOnly: true,
   },
 ];
 
@@ -296,6 +365,12 @@ const Reviews = ({ townSlug, serviceSlug }: ReviewsProps) => {
     }
   }
 
+  // Append extra verified Trustindex reviews strictly for the mobile swipe carousel
+  const allReviews: ReviewItem[] = [
+    ...reviews,
+    ...getMobileExtraTrustindexReviews(locationName),
+  ];
+
   const handleScroll = (direction: 'left' | 'right') => {
     if (!scrollRef.current) return;
     const distance = scrollRef.current.clientWidth * 0.85;
@@ -340,7 +415,7 @@ const Reviews = ({ townSlug, serviceSlug }: ReviewsProps) => {
         {/* MOBILE SWIPE HINT + CONTROLS */}
         <div className="flex md:hidden items-center justify-between mb-3 px-1">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            Swipe to read reviews ({reviews.length})
+            Swipe to read reviews ({allReviews.length})
           </span>
           <div className="flex items-center gap-1.5">
             <button
@@ -362,15 +437,17 @@ const Reviews = ({ townSlug, serviceSlug }: ReviewsProps) => {
           </div>
         </div>
 
-        {/* MOBILE HORIZONTAL SNAP CAROUSEL / DESKTOP 3-COL GRID */}
+        {/* MOBILE HORIZONTAL SNAP CAROUSEL (14 REVIEWS) / DESKTOP 3-COL GRID (6 REVIEWS) */}
         <div
           ref={scrollRef}
           className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory scroll-smooth pb-4 md:pb-0 -mx-4 px-4 md:mx-0 md:px-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {reviews.map((rev, i) => (
+          {allReviews.map((rev, i) => (
             <article
               key={i}
-              className="snap-start shrink-0 w-[84vw] sm:w-[60vw] md:w-auto relative bg-white p-5 sm:p-7 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 transition-all duration-300 hover:shadow-xl hover:border-[#A6892C]/50 flex flex-col justify-between"
+              className={`${
+                rev.mobileOnly ? 'md:hidden ' : ''
+              }snap-start shrink-0 w-[84vw] sm:w-[60vw] md:w-auto relative bg-white p-5 sm:p-7 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200/80 transition-all duration-300 hover:shadow-xl hover:border-[#A6892C]/50 flex flex-col justify-between`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3.5 sm:mb-4 gap-2">

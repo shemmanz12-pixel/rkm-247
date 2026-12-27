@@ -273,10 +273,17 @@ const Footer = ({
           </div>
         </div>
 
-        {/* FCA DISCLAIMER */}
-        <div className="border-t border-slate-200 pt-4 pb-2 text-[10px] text-slate-400 leading-relaxed">
+        {/* FCA DISCLAIMER & SERVICE REMINDERS (SOFT OPT-IN) */}
+        <div className="border-t border-slate-200 pt-4 pb-2 text-[10px] text-slate-400 leading-relaxed space-y-1.5">
           <p>
             RKM Plumbing Heating &amp; Drainage Services LTD is Gas Safe Registered (No. <strong>987039</strong>). All heating works comply with Gas Safety Regulations. Introducer Appointed Representative (IAR) of TradeHelp Ltd, authorised and regulated by the Financial Conduct Authority (FRN: 679812). Credit subject to status.
+          </p>
+          <p>
+            <strong>Service Reminders:</strong> By booking or contacting us, you may choose to opt in to occasional reminders for annual boiler servicing, boiler installations, plumbing repairs, and drain unblocking via SMS or WhatsApp. You can opt out at any time at no cost by replying <strong>STOP</strong>. See our{' '}
+            <Link to="/privacy-policy" className="underline hover:text-slate-600 transition-colors">
+              Privacy Policy
+            </Link>{' '}
+            for details.
           </p>
         </div>
 

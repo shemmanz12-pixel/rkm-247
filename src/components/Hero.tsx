@@ -103,7 +103,7 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
     : isEmergency
     ? `Rapid 24/7 emergency plumbing across ${displayLocation} for burst pipes, active water leaks, failed stopcocks, and urgent make-safe repairs. 60-minute target arrival & £0 call-out fee.`
     : townData.description ||
-      `RKM provides domestic plumbing repairs, heating engineering, drain unblocking, and rapid 24/7 emergency response across ${displayLocation} and Leicestershire. £0 call-out fee.`;
+      `RKM provides domestic & commercial plumbing repairs, boiler installations, drain unblocking/cctv surveys, and rapid 24/7 emergency response across ${displayLocation} and Leicestershire. £0 call-out fee.`;
 
   const metaDescription = isDrainage
     ? `24/7 blocked drains & external drain unblocking in ${displayLocation} (${postcodeLabel}). High-pressure jetting & HD CCTV surveys. £0 call-out, fixed upfront rates & pay on completion. Call ${phone}.`
@@ -270,7 +270,7 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
           <title>{pageTitle}</title>
           <meta name="description" content={metaDescription} />
           <link rel="canonical" href={schemaUrl} />
-          <link rel="preload" as="image" href={heroPhoto} />
+          <link rel="preload" as="image" href={heroPhoto} fetchPriority="high" />
           <meta property="og:title" content={pageTitle} />
           <meta property="og:description" content={metaDescription} />
           <meta property="og:type" content="website" />
@@ -368,6 +368,8 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
                       <img
                         src="/gas safe register.webp"
                         alt="Gas Safe Registered"
+                        width={36}
+                        height={40}
                         className="h-9 sm:h-10 w-auto object-contain shrink-0"
                       />
                       <div className="text-left">
@@ -424,6 +426,8 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
                     <img
                       src="/checkatrade.webp"
                       alt="Checkatrade Approved"
+                      width={36}
+                      height={36}
                       className="h-8 sm:h-9 w-auto object-contain shrink-0"
                     />
                     <div className="text-left">
@@ -455,8 +459,11 @@ const Hero = ({ town: townSlug, service: serviceSlug, standalone = false }: Hero
                   <img
                     src={heroPhoto}
                     alt={`${primaryHeading} engineers in ${displayLocation}`}
+                    width={800}
+                    height={600}
                     loading="eager"
                     fetchPriority="high"
+                    decoding="sync"
                     className="w-full h-full object-cover"
                   />
 

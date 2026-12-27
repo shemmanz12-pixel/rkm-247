@@ -417,8 +417,14 @@ const About = ({ townSlug: propTownSlug, serviceSlug: propServiceSlug }: AboutPr
                 >
                   drain unblocking in {isHomepage ? 'Coalville' : displayLocation}
                 </Link>
-                . From high-efficiency <strong>boiler installs and emergency repairs</strong> to persistent{' '}
-                <strong>blocked drains, CCTV surveys, and burst pipe repairs</strong>, our local engineers deliver fast, guaranteed solutions for domestic and commercial properties.
+                . From high-efficiency{' '}
+                <Link
+                  to={`/heating-engineer/${currentTownKey}/`}
+                  className="font-bold text-slate-900 underline decoration-[#A6892C] decoration-2 underline-offset-2 hover:text-[#A6892C] transition-colors"
+                >
+                  boiler installs/repairs
+                </Link>{' '}
+                to persistent <strong>blocked drains, CCTV surveys, and burst pipe repairs</strong>, our local engineers deliver fast, guaranteed solutions for domestic and commercial properties.
               </p>
             )}
 
